@@ -385,11 +385,11 @@ test.describe('logos and intro video', () => {
 
   test('hero numbers are the same size and the unit sits in the label', async ({ page }) => {
     await page.goto(CONNECTED + '/');
-    const nums = page.locator('dd:visible');
+    const nums = page.locator('#home dd:visible');
     await expect(nums).toHaveCount(3);
     const sizes = await nums.evaluateAll((els) => els.map((e) => getComputedStyle(e).fontSize));
     expect(new Set(sizes).size).toBe(1);
-    await expect(page.locator('dt:visible', { hasText: 'Years Experience' })).toBeVisible();
+    await expect(page.locator('#home dt:visible', { hasText: 'Years Experience' })).toBeVisible();
     await expect(nums.first()).not.toContainText('Yrs');
   });
 
