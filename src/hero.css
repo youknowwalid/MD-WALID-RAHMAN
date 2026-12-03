@@ -29,7 +29,7 @@
   text-wrap: balance;
 }
 .hero2-hl { color: var(--color-accent); font-weight: 600; }
-.hero2-sub { margin: 0 0 calc(var(--u) * 2.6); max-width: calc(var(--u) * 32); font-size: calc(var(--u) * 1.4); line-height: 1.4; color: rgba(255, 255, 255, 0.86); text-wrap: balance; }
+.home-hero2 .hero2-sub { margin: 0 0 calc(var(--u) * 2.6); max-width: calc(var(--u) * 32); font-size: calc(var(--u) * 1.4); line-height: 1.4; color: rgba(255, 255, 255, 0.86); text-wrap: balance; }
 .hero2-cta { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1); }
 .hero2-btn {
   display: inline-flex;
@@ -70,7 +70,7 @@
   .hero2-copy { position: static; padding: 0 6px; }
   .hero2-greeting { font-size: 56px; margin-bottom: 10px; }
   .hero2-typed { max-width: none; font-size: 25px; margin-bottom: 14px; }
-  .hero2-sub { font-size: 15.5px; margin-bottom: 22px; max-width: none; text-wrap: balance; }
+  .home-hero2 .hero2-sub { font-size: 15.5px; margin-bottom: 22px; max-width: none; text-wrap: balance; }
   .hero2-cta { gap: 10px; }
   .hero2-btn { height: 48px; padding: 0 26px; font-size: 16px; }
   .hero2-avatar {
