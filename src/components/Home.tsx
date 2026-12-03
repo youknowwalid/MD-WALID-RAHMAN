@@ -32,6 +32,7 @@ import { chipLinks, cleanServices } from '../lib/services';
 import WorkWithMe from './WorkWithMe';
 import ContactFaq from './ContactFaq';
 import type { FaqItem } from '../lib/discovery';
+import '../hero.css';
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -162,7 +163,14 @@ const CountText = ({ raw, duration = 1500 }: { raw: string; duration?: number })
   );
 };
 
-const Typewriter = ({ text }: { text: string }) => {
+/** "I'm Walid." – the last word is set bold, whatever the greeting says. */
+const GreetingText = ({ text }: { text: string }) => {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const last = words.pop() ?? '';
+  return <>{words.length > 0 ? `${words.join(' ')} ` : ''}<b>{last}</b></>;
+};
+
+const Typewriter = ({ text, highlight = '' }: { text: string; highlight?: string }) => {
   const reduceMotion = useReducedMotion();
   const [displayText, setDisplayText] = useState(reduceMotion ? text : '');
   const [isComplete, setIsComplete] = useState(Boolean(reduceMotion));
@@ -181,11 +189,23 @@ const Typewriter = ({ text }: { text: string }) => {
     return () => clearInterval(interval);
   }, [text, reduceMotion]);
 
+  // The words named in the admin ("highlighted words") are set in the accent colour wherever they sit in the line.
+  const needle = highlight.trim();
+  const hlStart = needle ? text.toLowerCase().indexOf(needle.toLowerCase()) : -1;
+  const hlEnd = hlStart >= 0 ? hlStart + needle.length : -1;
+  const part = (from: number, to: number): React.ReactNode => {
+    if (hlStart < 0) return text.slice(from, to);
+    const before = text.slice(from, Math.max(from, Math.min(to, hlStart)));
+    const inside = text.slice(Math.max(from, hlStart), Math.max(Math.max(from, hlStart), Math.min(to, hlEnd)));
+    const after = text.slice(Math.max(from, hlEnd), Math.max(Math.max(from, hlEnd), to));
+    return <>{before}{inside && <span className="hero2-hl">{inside}</span>}{after}</>;
+  };
+
   return (
     <>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
-        {displayText}
+        {part(0, displayText.length)}
         {/* The cursor takes no net width (-mr cancels ml + w), and the not-yet-typed letters are laid out but invisible,
             so the heading has its final size and line breaks from the first paint and nothing below it jumps. */}
         <m.span
@@ -193,7 +213,7 @@ const Typewriter = ({ text }: { text: string }) => {
           transition={{ duration: 0.8, repeat: Infinity, ease: 'steps(2)' }}
           className={cn('-mb-1 -mr-[7px] ml-1 inline-block h-[0.9em] w-[3px] bg-accent', isComplete && 'hidden')}
         />
-        <span className="invisible">{text.slice(displayText.length)}</span>
+        <span className="invisible">{part(displayText.length, text.length)}</span>
       </span>
     </>
   );
@@ -360,8 +380,6 @@ export default function Home() {
   }, [reduceMotion]);
 
   const title = (key: string) => (config.sectionTitles?.[key] || '').trim() || DEFAULT_SECTION_TITLES[key] || '';
-  // A long headline (a full sentence) is set smaller so the line under it and the buttons stay on the first screen.
-  const heroLong = `${title('heroGreeting')} ${title('heroName')}`.length > 32;
   const capabilityGroups = (config.capabilityGroups || [])
     .map((g) => ({ name: (g.name || '').trim(), short: (g.short || '').trim(), items: (g.items || []).map((x) => (x || '').trim()).filter(Boolean) }))
     .filter((g) => g.name && g.items.length > 0);
@@ -437,84 +455,58 @@ export default function Home() {
       <main className="relative z-10">
 
         {/* HERO SECTION */}
-        <section
-          id="home"
-          className="home-hero relative flex min-h-[760px] items-end overflow-hidden px-6 pt-28 md:pt-32 lg:min-h-[max(900px,100vh)]"
-        >
-          <div className="home-cloud home-cloud--a bottom-[20%] left-[-140px] h-[220px] w-[680px]" data-depth="26" aria-hidden="true" />
-          <div className="home-cloud home-cloud--b bottom-[30%] right-[-180px] h-[260px] w-[820px]" data-depth="-34" aria-hidden="true" />
-          <div className="home-cloud home-cloud--c left-[36%] top-[26%] h-[150px] w-[460px] opacity-40" data-depth="18" aria-hidden="true" />
+        <section id="home" className="home-herowrap">
+          <div className="home-hero home-hero2">
+            <div className="home-cloud home-cloud--a bottom-[20%] left-[-140px] h-[220px] w-[680px]" data-depth="26" aria-hidden="true" />
+            <div className="home-cloud home-cloud--b bottom-[30%] right-[-180px] h-[260px] w-[820px]" data-depth="-34" aria-hidden="true" />
+            <div className="home-cloud home-cloud--c left-[36%] top-[26%] h-[150px] w-[460px] opacity-40" data-depth="18" aria-hidden="true" />
 
-          <div className="mx-auto grid w-full max-w-7xl items-end gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-6">
-            <div className="relative z-10 min-w-0 pb-4 text-center lg:pb-44 lg:text-left">
-              <h1 className={`${heroLong ? 'text-[clamp(1.9rem,5vw,3.9rem)]' : 'text-[clamp(2.6rem,8vw,6.2rem)]'} font-medium leading-[1.06] tracking-[-0.04em] text-white`}>
-                {title('heroGreeting')} <br />
-                <span className="text-white/65">
-                  <Typewriter text={title('heroName')} />
-                </span>
-              </h1>
+            <div className="hero2-inner">
+              <div className="hero2-copy">
+                <h1 className="hero2-title">
+                  <span className="hero2-greeting"><GreetingText text={title('heroGreeting')} /></span>
+                  <span className="hero2-typed">
+                    <Typewriter text={title('heroName')} highlight={title('heroHighlight')} />
+                  </span>
+                </h1>
 
-              <m.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.45, duration: 0.6 }}
-                className="mx-auto mt-7 max-w-xl text-lg font-light leading-relaxed text-text-muted md:text-[21px] lg:mx-0"
-              >
-                {config.brandTagline}
-              </m.p>
-
-              <m.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.58, duration: 0.6, ease: EASE }}
-                className="mx-auto mt-9 flex max-w-[22rem] flex-col items-stretch justify-center gap-3 min-[480px]:max-w-none min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:gap-4 lg:mx-0 lg:justify-start"
-              >
-                <a
-                  href={ctaHref}
-                  {...(ctaExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="home-btn home-mag bg-accent min-h-[52px] px-7 py-3.5 text-[16px] text-[#0d1117] shadow-[0_14px_24px_-12px_rgba(0,0,0,0.55)] md:text-[17px]"
+                <m.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.45, duration: 0.6 }}
+                  className="hero2-sub"
                 >
-                  {config.heroCtaText || config.globalCtaText}
-                  <span className="home-arrow" aria-hidden="true">↗</span>
-                </a>
-                {config.heroSecondaryText && (
-                  <a
-                    href="/#projects"
-                    className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/40 px-7 py-3.5 text-[16px] font-medium text-white transition-colors hover:bg-white/15 md:text-[17px]"
-                  >
-                    {config.heroSecondaryText}
-                  </a>
-                )}
-              </m.div>
+                  {config.brandTagline}
+                </m.p>
 
-              {config.heroStats.length > 0 && (
-                <m.dl
+                <m.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.72, duration: 0.6, ease: EASE }}
-                  className="mt-12 hidden grid-cols-3 gap-5 border-t border-white/25 pt-8 md:mt-14 md:gap-8 lg:grid"
+                  transition={{ delay: 0.58, duration: 0.6, ease: EASE }}
+                  className="hero2-cta"
                 >
-                  {config.heroStats.map((stat, i) => (
-                    <div key={i}>
-                      <dd className="text-[26px] font-semibold tracking-[-0.03em] text-white md:text-[42px]">
-                        <CountText raw={stat.value} />
-                      </dd>
-                      <dt className="mt-2 text-[9px] uppercase leading-tight tracking-[0.16em] text-white/85 md:text-[11px]">{statLabel(stat)}</dt>
-                    </div>
-                  ))}
-                </m.dl>
-              )}
-            </div>
+                  <a
+                    href={ctaHref}
+                    {...(ctaExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="home-btn home-mag hero2-btn hero2-btn--lime"
+                  >
+                    {config.heroCtaText || config.globalCtaText}
+                    <span className="home-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  {config.heroSecondaryText && (
+                    <a href="/#projects" className="hero2-btn hero2-btn--ghost">
+                      {config.heroSecondaryText}
+                    </a>
+                  )}
+                </m.div>
+              </div>
 
-            <m.div
-              initial={{ y: 24 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.6, ease: EASE }}
-              className="relative z-[1] flex min-w-0 justify-center lg:justify-end"
-            >
-              <div className="relative aspect-[4/5] w-[min(100%,440px)] md:w-[540px] lg:w-[min(108%,620px)]">
-                {/* The cut-out stands straight on the sky; the clouds in front of the lower body
-                    (home-cloud-front) are what blend it in. */}
+              <m.div
+                initial={{ y: 24 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.6, ease: EASE }}
+                className="hero2-avatar"
+              >
                 <picture>
                   {/* Visitors who ask their device for less motion get the still portrait (built-in portrait only). */}
                   {!hero.heroPortrait && <source media="(prefers-reduced-motion: reduce)" srcSet="/walid-cutout.webp" />}
@@ -525,38 +517,33 @@ export default function Home() {
                     height={482}
                     fetchPriority="high"
                     decoding="async"
-                    className="home-cutout absolute inset-0 h-full w-full object-contain object-bottom"
+                    className="hero2-img"
                   />
                 </picture>
+              </m.div>
 
-              </div>
-            </m.div>
-          </div>
-
-          {/* Clouds in front of the figure's lower body, melting into the white below the hero. */}
-          <div className="home-cloud-front" aria-hidden="true">
-            <i className="home-cloud-front__a" />
-            <i className="home-cloud-front__b" />
-            <i className="home-cloud-front__c" />
-          </div>
-
-          {config.heroStats.length > 0 && (
-            <div className="absolute inset-x-6 bottom-[84px] z-[3] md:bottom-[112px] lg:hidden">
-              <dl className="mx-auto grid max-w-md grid-cols-3 gap-3 text-center">
-                {config.heroStats.map((stat, i) => (
-                  <div key={i}>
-                    <dd className="text-[24px] font-semibold tracking-[-0.03em] text-[#0d1117]">
-                      <CountText raw={stat.value} />
-                    </dd>
-                    <dt className="mt-0.5 text-[12px] leading-tight text-[#4a5361]">{statLabel(stat)}</dt>
-                  </div>
-                ))}
-              </dl>
+              {config.heroStats.length > 0 && (
+                <m.dl
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.72, duration: 0.6, ease: EASE }}
+                  className="hero2-stats"
+                >
+                  {config.heroStats.map((stat, i) => (
+                    <div key={i}>
+                      <dd>
+                        <CountText raw={stat.value} />
+                      </dd>
+                      <dt>{statLabel(stat)}</dt>
+                    </div>
+                  ))}
+                </m.dl>
+              )}
             </div>
-          )}
+          </div>
 
           {(logoHalf.length > 0 || workedWith.length > 2) && (
-            <div className="absolute inset-x-0 bottom-3 z-[3] md:bottom-7">
+            <div className="relative z-[3] pb-4 pt-5 md:pb-7 md:pt-8">
               <p className="text-center text-[13px] text-[#4a5361] md:text-[15px]">{title('teams')}</p>
               <div className="home-marquee mt-2 md:mt-4">
                 {logoHalf.length > 0 ? (
