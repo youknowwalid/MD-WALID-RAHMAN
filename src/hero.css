@@ -19,7 +19,7 @@
 .hero2-greeting b { font-weight: 700; }
 .hero2-typed {
   display: block;
-  max-width: calc(var(--u) * 30);
+  max-width: calc(var(--u) * 34);
   font-size: calc(var(--u) * 2.35);
   line-height: 1.28;
   letter-spacing: -0.02em;
