@@ -159,6 +159,7 @@ export const DEFAULT_REFUND = 'The refund policy for digital products is being p
 export const DEFAULT_SECTION_TITLES: Record<string, string> = {
   heroGreeting: 'Hello, I\'m',
   heroName: '',
+  heroHighlight: '',
   teams: 'Teams I have worked with',
   about: 'About',
   resume: 'Journey',
@@ -179,7 +180,7 @@ export const DEFAULT_SECTION_TITLES: Record<string, string> = {
 
 /** [key, label in the admin] — in the order they appear on the home page. */
 export const SECTION_TITLE_LABELS: [string, string][] = [
-  ['heroGreeting', 'Hero: greeting (before your name)'], ['heroName', 'Hero: your name (typed out)'], ['teams', 'Line above the client names'],
+  ['heroGreeting', 'Hero: greeting (before your name)'], ['heroName', 'Hero: your name (typed out)'], ['heroHighlight', 'Hero: highlighted words (copy them exactly from the typed line)'], ['teams', 'Line above the client names'],
   ['about', 'About section'], ['resume', 'Resume / journey'],
   ['whatIDo', 'What I can do: heading'], ['testimonials', 'Testimonials'], ['teamEyebrow', 'Team: small label'], ['team', 'Team: heading'], ['hire', 'Work with me: heading'], ['hireLead', 'Work with me: short line'],
   ['projectsEyebrow', 'Projects: small label'], ['projects', 'Projects: heading'], ['blog', 'Blog'], ['resources', 'Digital products'],
