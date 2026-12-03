@@ -19,7 +19,7 @@
 .hero2-greeting b { font-weight: 700; }
 .hero2-typed {
   display: block;
-  max-width: calc(var(--u) * 30);
+  max-width: calc(var(--u) * 34);
   font-size: calc(var(--u) * 2.35);
   line-height: 1.28;
   letter-spacing: -0.02em;
@@ -51,11 +51,15 @@
 .hero2-stats > div { padding: 0 calc(var(--u) * 1.9); border-left: 1px solid rgba(255, 255, 255, 0.35); }
 .hero2-stats > div:first-child { padding-left: 0; border-left: 0; }
 .hero2-stats dd { margin: 0; font-size: calc(var(--u) * 2.1); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
-.hero2-stats dt { margin-top: calc(var(--u) * 0.45); max-width: calc(var(--u) * 12.5); font-size: calc(var(--u) * 0.9); line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
+.hero2-stats dt { margin-top: calc(var(--u) * 0.45); max-width: calc(var(--u) * 10.8); text-wrap: balance; font-size: calc(var(--u) * 0.9); line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
 
-.hero2-avatar { position: absolute; z-index: 3; left: calc(var(--u) * 41.28); top: calc(var(--u) * 5.8); width: calc(var(--u) * 28.24); }
+.hero2-avatar { position: absolute; z-index: 3; left: calc(var(--u) * 41.28); top: max(calc(var(--u) * 8.6), 104px); width: calc(var(--u) * 28.24); }
 .hero2-avatar picture { display: block; }
 .hero2-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 calc(var(--u) * 2.5) calc(var(--u) * 3.5) rgba(8, 26, 48, 0.28)); }
+
+@media (min-width: 1024px) {
+  .home-hero2 .home-cloud--b { top: auto; bottom: -8%; }
+}
 
 @media (max-width: 1023px) {
   .home-hero.home-hero2 {
