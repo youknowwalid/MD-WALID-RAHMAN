@@ -474,7 +474,7 @@ export default function Home() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.45, duration: 0.6 }}
-                  className="hero2-sub"
+                  className="hero2-sub text-text-muted"
                 >
                   {config.brandTagline}
                 </m.p>
