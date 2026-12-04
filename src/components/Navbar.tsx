@@ -77,7 +77,24 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKey);
   }, [isMenuOpen]);
 
+  const skipToContent = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const main = document.querySelector('main');
+    if (!main) return;
+    e.preventDefault();
+    main.setAttribute('tabindex', '-1');
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: 'start' });
+  };
+
   return (
+    <>
+    <a
+      href="#main"
+      onClick={skipToContent}
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#0d1117] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
     <nav
       aria-label="Main"
       className={cn(
@@ -212,5 +229,6 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </nav>
+    </>
   );
 }

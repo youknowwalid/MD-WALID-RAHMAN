@@ -8,7 +8,34 @@ import { useProducts } from '../lib/products';
 import { formatBdt, submitErrorMessage, submitOrder } from '../lib/payments';
 import { useCheckoutConfig } from '../lib/useCheckoutConfig';
 
-const field = 'w-full min-h-12 bg-white border border-border-subtle rounded-xl px-4 py-3.5 text-base text-text-main placeholder:text-text-muted focus:border-accent outline-none transition-colors';
+const field = 'w-full min-h-12 bg-white border border-[#868d97] rounded-xl px-4 py-3.5 text-base text-text-main placeholder:text-text-muted focus:border-text-main outline-none transition-colors aria-[invalid=true]:border-[#b91c1c]';
+const hint = 'mt-1.5 text-xs text-text-muted';
+const fieldError = 'mt-1.5 flex items-start gap-1.5 text-sm font-medium text-[#b91c1c]';
+
+type Field = 'email' | 'sender' | 'trxId';
+const FIELD_ORDER: Field[] = ['email', 'sender', 'trxId'];
+
+/** The same checks the server makes, so mistakes show up before anything is sent. */
+const digitsOf = (v: string) => {
+  let d = v.replace(/\D/g, '');
+  if (d.startsWith('880') && d.length === 13) d = `0${d.slice(3)}`;
+  else if (d.length === 10 && d.startsWith('1')) d = `0${d}`;
+  return d;
+};
+function checkField(name: Field, value: string): string {
+  const v = value.trim();
+  if (name === 'email') {
+    if (!v) return 'Enter your email address so we can send the download link.';
+    return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) && v.length <= 254 ? '' : 'This email address looks incomplete. Check it, for example name@gmail.com.';
+  }
+  if (name === 'sender') {
+    if (!v) return 'Enter the number you sent the money from.';
+    return /^01[3-9]\d{8}$/.test(digitsOf(v)) ? '' : 'Use the 11-digit number that starts with 01, for example 01712345678.';
+  }
+  const trx = v.replace(/[^A-Za-z0-9]/g, '');
+  if (!trx) return 'Enter the Transaction ID (TrxID) from your SMS.';
+  return /^[A-Za-z0-9]{6,20}$/.test(trx) ? '' : 'A TrxID is 6 to 20 letters and numbers. Copy it from the SMS.';
+}
 const label = 'block text-sm font-semibold text-text-main mb-2';
 
 function CopyButton({ value, name }: { value: string; name: string }) {
@@ -57,6 +84,9 @@ export default function CheckoutPage() {
   const [spamTrap, setSpamTrap] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // Which fields the buyer has left (or tried to submit), and a field the server rejected.
+  const [touched, setTouched] = useState<Record<Field, boolean>>({ email: false, sender: false, trxId: false });
+  const [serverField, setServerField] = useState<{ name: Field; message: string } | null>(null);
 
   const item = shop ? shop.products.find((p) => p.key === editionParam) : undefined;
   const edition = item?.key ?? '';
@@ -94,17 +124,45 @@ export default function CheckoutPage() {
   const selected = wallets.find((w) => w.id === wallet) ?? wallets[0];
   const walletNames = wallets.map((w) => w.name).join(' or ');
 
+  const values: Record<Field, string> = { email, sender, trxId };
+  const errorFor = (name: Field) => (serverField?.name === name ? serverField.message : touched[name] ? checkField(name, values[name]) : '');
+  const edit = (name: Field, setter: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    setter(e.target.value);
+    setError('');
+    if (serverField?.name === name) setServerField(null);
+  };
+  const leave = (name: Field) => () => setTouched((t) => ({ ...t, [name]: true }));
+  const a11y = (name: Field, id: string) => {
+    const err = errorFor(name);
+    return { 'aria-invalid': err ? true : undefined, 'aria-describedby': err ? `${id}-hint ${id}-error` : `${id}-hint`, onBlur: leave(name) };
+  };
+  const errorLine = (name: Field, id: string) => {
+    const err = errorFor(name);
+    return err ? <p id={`${id}-error`} className={fieldError}><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{err}</p> : null;
+  };
+
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (busy) return;
+    setTouched({ email: true, sender: true, trxId: true });
+    const firstBad = FIELD_ORDER.find((f) => checkField(f, values[f]));
+    if (firstBad) { document.getElementById(`co-${firstBad === 'trxId' ? 'trx' : firstBad}`)?.focus(); return; }
     setBusy(true);
     setError('');
+    setServerField(null);
     const result = await submitOrder({ edition, email, wallet: selected.id, trxId, sender, website: spamTrap });
     if (result.ok && result.order) {
       navigate(`/thank-you?order=${encodeURIComponent(result.order.id)}&t=${encodeURIComponent(result.order.token || '')}`, { replace: true });
       return;
     }
-    setError(submitErrorMessage(result.error || 'server', result.field, supportEmail));
+    const message = submitErrorMessage(result.error || 'server', result.field, supportEmail);
+    const bad = result.error === 'invalid' && FIELD_ORDER.includes(result.field as Field) ? (result.field as Field) : null;
+    if (bad) {
+      setServerField({ name: bad, message });
+      document.getElementById(`co-${bad === 'trxId' ? 'trx' : bad}`)?.focus();
+    } else {
+      setError(message);
+    }
     setBusy(false);
   };
 
@@ -148,7 +206,9 @@ export default function CheckoutPage() {
           <div className="space-y-5">
             <div>
               <label htmlFor="co-email" className={label}>Your email (we send the download link here)</label>
-              <input id="co-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={field} />
+              <input id="co-email" type="email" autoComplete="email" required value={email} onChange={edit('email', setEmail)} {...a11y('email', 'co-email')} placeholder="you@example.com" className={field} />
+              <p id="co-email-hint" className={hint}>Use an address you can open now.</p>
+              {errorLine('email', 'co-email')}
             </div>
 
             <fieldset>
@@ -165,12 +225,16 @@ export default function CheckoutPage() {
 
             <div>
               <label htmlFor="co-sender" className={label}>The number you paid from</label>
-              <input id="co-sender" inputMode="numeric" autoComplete="tel" required value={sender} onChange={(e) => setSender(e.target.value)} placeholder="01XXXXXXXXX" className={field} />
+              <input id="co-sender" inputMode="numeric" autoComplete="tel" required value={sender} onChange={edit('sender', setSender)} {...a11y('sender', 'co-sender')} placeholder="01XXXXXXXXX" className={field} />
+              <p id="co-sender-hint" className={hint}>11 digits, starting with 01.</p>
+              {errorLine('sender', 'co-sender')}
             </div>
 
             <div>
               <label htmlFor="co-trx" className={label}>Transaction ID (TrxID) from the {selected.name} SMS</label>
-              <input id="co-trx" autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" required value={trxId} onChange={(e) => setTrxId(e.target.value)} placeholder="e.g. 8N7A6D5CQ" className={`${field} uppercase placeholder:normal-case`} />
+              <input id="co-trx" autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" required value={trxId} onChange={edit('trxId', setTrxId)} {...a11y('trxId', 'co-trx')} placeholder="e.g. 8N7A6D5CQ" className={`${field} uppercase placeholder:normal-case`} />
+              <p id="co-trx-hint" className={hint}>Letters and numbers from the payment SMS, usually 8 to 12 characters.</p>
+              {errorLine('trxId', 'co-trx')}
             </div>
 
             {/* Spam trap: invisible to people, tempting to bots. */}
@@ -180,8 +244,8 @@ export default function CheckoutPage() {
           </div>
 
           {error && (
-            <div role="alert" className="mt-5 flex items-start gap-3 rounded-xl border border-rose-800 bg-rose-950/60 p-4 text-sm text-rose-200">
-              <AlertTriangle className="w-5 h-5 shrink-0 text-rose-400" aria-hidden="true" />
+            <div role="alert" className="mt-5 flex items-start gap-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 text-sm font-medium text-[#991b1b]">
+              <AlertTriangle className="w-5 h-5 shrink-0 text-[#b91c1c]" aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}

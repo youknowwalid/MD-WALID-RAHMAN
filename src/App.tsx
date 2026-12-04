@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { useSiteConfig } from './context/SiteConfigContext';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import { LazyMotion, domAnimation } from 'motion/react';
 
 import Home from './components/Home';
@@ -20,15 +20,54 @@ const CheckoutPage = lazy(() => import('./components/CheckoutPage'));
 const ThankYou = lazy(() => import('./components/ThankYou'));
 const NotFound = lazy(() => import('./components/NotFound'));
 
-/** Scrolls to the top on page changes, or to the section named in the URL (e.g. /#contact). */
+// Where each history entry was scrolled to, so Back returns to the same spot.
+const scrollPositions = new Map<string, number>();
+
+/** Scrolls to the top on new pages, to the section named in the URL (e.g. /#contact),
+    or back to where the visitor was when they return with the browser's Back/Forward. */
 const ScrollManager = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const navType = useNavigationType();
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+  }, []);
+  useEffect(() => {
+    const save = () => { scrollPositions.set(key, window.scrollY); };
+    window.addEventListener('scroll', save, { passive: true });
+    return () => window.removeEventListener('scroll', save);
+  }, [key]);
   // Light page background for every public page except the home page (which has its own) and the admin.
   useEffect(() => {
     const light = pathname !== '/' && !pathname.startsWith('/admin');
     document.documentElement.toggleAttribute('data-light', light);
   }, [pathname]);
   useEffect(() => {
+    const saved = navType === 'POP' ? scrollPositions.get(key) : undefined;
+    if (saved !== undefined) {
+      // The page fills in over a moment, so wait until it is tall enough and has stopped growing.
+      let stop = false;
+      const cancel = () => { stop = true; };
+      const events = ['wheel', 'touchstart', 'keydown'] as const;
+      events.forEach((ev) => window.addEventListener(ev, cancel, { passive: true }));
+      let lastHeight = -1;
+      let steady = 0;
+      let tries = 0;
+      const timer = window.setInterval(() => {
+        const height = document.documentElement.scrollHeight;
+        steady = height === lastHeight ? steady + 1 : 0;
+        lastHeight = height;
+        const tallEnough = height - window.innerHeight >= saved;
+        if (!stop && (tallEnough || tries > 40)) window.scrollTo(0, saved);
+        if (stop || (tallEnough && steady >= 3) || ++tries > 60) {
+          window.clearInterval(timer);
+          events.forEach((ev) => window.removeEventListener(ev, cancel));
+        }
+      }, 50);
+      return () => {
+        window.clearInterval(timer);
+        events.forEach((ev) => window.removeEventListener(ev, cancel));
+      };
+    }
     if (!hash) { window.scrollTo(0, 0); return; }
     const id = decodeURIComponent(hash.slice(1));
     let tries = 0;
@@ -40,7 +79,7 @@ const ScrollManager = () => {
       }
     }, 50);
     return () => window.clearInterval(timer);
-  }, [pathname, hash]);
+  }, [pathname, hash, key, navType]);
   return null;
 };
 

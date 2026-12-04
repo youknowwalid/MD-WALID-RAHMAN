@@ -53,14 +53,14 @@ export default function ThankYou() {
         <div className="bg-bg-card border border-border-subtle rounded-3xl p-8 md:p-10 shadow-xl text-center">
           {state.kind === 'loading' && (
             <div role="status" aria-live="polite">
-              <Loader2 className="w-10 h-10 text-accent mx-auto mb-5 animate-spin" aria-hidden="true" />
+              <Loader2 className="w-10 h-10 text-[color-mix(in_srgb,var(--color-accent)_45%,#000)] mx-auto mb-5 animate-spin" aria-hidden="true" />
               <h1 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">Loading your order…</h1>
             </div>
           )}
 
           {state.kind === 'checking' && (
             <div role="status" aria-live="polite">
-              <Loader2 className="w-10 h-10 text-accent mx-auto mb-5 animate-spin" aria-hidden="true" />
+              <Loader2 className="w-10 h-10 text-[color-mix(in_srgb,var(--color-accent)_45%,#000)] mx-auto mb-5 animate-spin" aria-hidden="true" />
               <h1 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">Verifying your payment…</h1>
               <p className="text-text-muted text-sm mb-2">{state.order.name}</p>
               {!state.slow ? (
@@ -75,7 +75,7 @@ export default function ThankYou() {
 
           {state.kind === 'paid' && (
             <div>
-              <CheckCircle className="w-12 h-12 text-accent mx-auto mb-5" aria-hidden="true" />
+              <CheckCircle className="w-12 h-12 text-[color-mix(in_srgb,var(--color-accent)_45%,#000)] mx-auto mb-5" aria-hidden="true" />
               <h1 className="text-2xl md:text-4xl font-semibold tracking-tight mb-3">Payment confirmed. Thank you!</h1>
               <p className="text-text-muted text-sm mb-8">
                 {formatBdt(state.order.amount)} received. Your download is ready below.
@@ -100,7 +100,7 @@ export default function ThankYou() {
 
           {state.kind === 'problem' && (
             <div>
-              <AlertTriangle className="w-10 h-10 text-accent mx-auto mb-5" aria-hidden="true" />
+              <AlertTriangle className="w-10 h-10 text-[color-mix(in_srgb,var(--color-accent)_45%,#000)] mx-auto mb-5" aria-hidden="true" />
               <h1 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
                 {state.reason === 'rejected' ? "We couldn't confirm this payment" : "We couldn't find this order"}
               </h1>

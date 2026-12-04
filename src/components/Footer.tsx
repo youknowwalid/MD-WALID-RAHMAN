@@ -62,14 +62,14 @@ export default function Footer() {
             <h2 className="text-text-main font-bold mb-3 text-base">Contact Info</h2>
             <ul className="flex flex-col md:flex-1 md:justify-between md:gap-2.5">
               {config.officeAddress && (
-                <li className="text-text-muted flex min-h-11 items-center gap-3 text-sm lg:min-h-0">
+                <li className="text-text-muted flex min-h-11 items-center gap-3 text-sm lg:min-h-7">
                   <MapPin className="w-4 h-4 text-accent/70 shrink-0" aria-hidden="true" />
                   {config.officeAddress}
                 </li>
               )}
               {config.contactEmail && (
                 <li>
-                  <a href={`mailto:${config.contactEmail}`} className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-0">
+                  <a href={`mailto:${config.contactEmail}`} className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-7">
                     <Mail className="w-4 h-4 text-accent/70 group-hover:text-accent shrink-0" aria-hidden="true" />
                     {config.contactEmail}
                   </a>
@@ -77,7 +77,7 @@ export default function Footer() {
               )}
               {config.officePhone && (
                 <li>
-                  <a href={`tel:${phoneDigits}`} className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-0">
+                  <a href={`tel:${phoneDigits}`} className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-7">
                     <Phone className="w-4 h-4 text-accent/70 group-hover:text-accent shrink-0" aria-hidden="true" />
                     {config.officePhone}
                   </a>
@@ -85,7 +85,7 @@ export default function Footer() {
               )}
               {hero.cvUrl && (
                 <li>
-                  <a href={hero.cvUrl} download target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-0">
+                  <a href={hero.cvUrl} download target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-7">
                     <Download className="w-4 h-4 text-accent/70 group-hover:text-accent shrink-0" aria-hidden="true" />
                     Download My Resume
                   </a>
@@ -101,14 +101,14 @@ export default function Footer() {
           <p className="text-text-muted text-sm text-center md:text-left">{config.copyrightText}</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0 text-sm font-medium">
             {hasServices && (<>
-              <li><Link to="/services" className="inline-flex min-h-11 items-center lg:min-h-0 text-text-muted hover:text-accent transition-colors">{config.servicesHeading.trim() || 'Services'}</Link></li>
+              <li><Link to="/services" className="inline-flex min-h-11 items-center lg:min-h-7 text-text-muted hover:text-accent transition-colors">{config.servicesHeading.trim() || 'Services'}</Link></li>
               <li aria-hidden="true" className="hidden text-text-muted/40 sm:block">•</li>
             </>)}
-            <li><Link to="/terms-of-service" className="inline-flex min-h-11 items-center lg:min-h-0 text-text-muted hover:text-accent transition-colors">Terms of Service</Link></li>
+            <li><Link to="/terms-of-service" className="inline-flex min-h-11 items-center lg:min-h-7 text-text-muted hover:text-accent transition-colors">Terms of Service</Link></li>
             <li aria-hidden="true" className="hidden text-text-muted/40 sm:block">•</li>
-            <li><Link to="/privacy-policy" className="inline-flex min-h-11 items-center lg:min-h-0 text-text-muted hover:text-accent transition-colors">Privacy Policy</Link></li>
+            <li><Link to="/privacy-policy" className="inline-flex min-h-11 items-center lg:min-h-7 text-text-muted hover:text-accent transition-colors">Privacy Policy</Link></li>
             <li aria-hidden="true" className="hidden text-text-muted/40 sm:block">•</li>
-            <li><Link to="/refund-policy" className="inline-flex min-h-11 items-center lg:min-h-0 text-text-muted hover:text-accent transition-colors">Refund Policy</Link></li>
+            <li><Link to="/refund-policy" className="inline-flex min-h-11 items-center lg:min-h-7 text-text-muted hover:text-accent transition-colors">Refund Policy</Link></li>
           </ul>
         </div>
       </div>

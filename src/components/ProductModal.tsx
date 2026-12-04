@@ -27,9 +27,23 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
     };
   }, []);
 
-  // Escape closes the zoomed picture first, then the popup
+  // Escape closes the zoomed picture first, then the popup. Tab and Shift+Tab stay inside the popup.
+  const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab' && dialogRef.current) {
+        const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])',
+        )).filter((el) => el.getClientRects().length > 0);
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+        if (!active || !dialogRef.current.contains(active)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+        return;
+      }
       if (e.key !== 'Escape') return;
       if (zoomed) { setZoomed(false); setZoomFull(false); } else onClose();
     };
@@ -109,7 +123,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
 
   // Drawn straight into <body>: inside the page sections the popup was trapped beneath the navbar and the contact block.
   return createPortal(
-    <div className="font-tight [--color-accent:#c3ed3a] [--accent-gradient:none] fixed inset-0 z-[100] flex items-end justify-center overflow-y-auto p-0 md:items-center md:p-10" role="dialog" aria-modal="true" aria-label={product.title}>
+    <div className="font-tight [--color-accent:#c3ed3a] [--accent-gradient:none] fixed inset-0 z-[100] flex items-end justify-center overflow-y-auto p-0 md:items-center md:p-10" role="dialog" aria-modal="true" aria-label={product.title} ref={dialogRef}>
       {/* Backdrop with Blur */}
       <m.div
         initial={{ opacity: 0 }}

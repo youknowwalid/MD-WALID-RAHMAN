@@ -28,7 +28,7 @@ export default function ContactFaq({ items }: { items: FaqItem[] }) {
               </button>
             </h3>
             <div id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-btn-${i}`} className={cn(isOpen ? 'block' : 'hidden')}>
-              <RichText text={item.answer} className="max-w-xl pb-3.5 text-[14px] leading-relaxed text-white/90 md:text-[15px]" />
+              <RichText text={item.answer} className="max-w-xl pb-3.5 text-[14px] leading-relaxed text-white md:text-[15px]" />
             </div>
           </div>
         );

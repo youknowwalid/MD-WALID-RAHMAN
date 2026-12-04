@@ -261,8 +261,10 @@ export default function Home() {
   useEffect(() => { fetchHomeFaq().then(setFaq); }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formStatus, setFormStatus] = useState<'idle' | 'success' | 'error' | 'limited' | 'mailto'>('idle');
-  const formShownAt = useRef(Date.now());
+  const [formStatus, setFormStatus] = useState<'idle' | 'success' | 'error' | 'limited' | 'mailto' | 'quick'>('idle');
+  // When the visitor first touched the form (not when the page loaded), for the too-fast spam check.
+  const formShownAt = useRef(0);
+  const markFormStarted = () => { if (!formShownAt.current) formShownAt.current = Date.now(); };
 
   // The first screen is drawn first; the sections below it are added in three quick steps right afterwards
   // (all at once if the visitor scrolls or taps, or arrives at a #section link). Same page, same look: it only
@@ -392,10 +394,13 @@ export default function Home() {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
-    // Spam traps: a hidden field real people never fill in, and a form that was submitted too fast.
-    if (fd.get('website') || Date.now() - formShownAt.current < MIN_FILL_MS) {
-      setFormStatus('success');
-      form.reset();
+    // Spam trap: a hidden field real people never fill in. Only bots get here, so it is dropped quietly.
+    if (fd.get('website')) { form.reset(); return; }
+    // A very fast send (often autofill) is not thrown away: the visitor is asked to press Send once more.
+    markFormStarted();
+    if (Date.now() - formShownAt.current < MIN_FILL_MS) {
+      formShownAt.current = 1;
+      setFormStatus('quick');
       return;
     }
     const data = {
@@ -411,7 +416,7 @@ export default function Home() {
     if (result === 'sent') {
       setFormStatus('success');
       form.reset();
-      formShownAt.current = Date.now();
+      formShownAt.current = 0;
     } else if (result === 'unavailable') {
       // No database connected: fall back to the visitor's e-mail app.
       const body = `${data.message}\n\n— ${data.name} (${data.email})`;
@@ -428,6 +433,7 @@ export default function Home() {
     mailto: { text: 'Your e-mail app should open with your message ready to send.', cls: 'text-[#15803d]' },
     limited: { text: 'You have sent several messages recently. Please try again in a little while.', cls: 'text-[#b91c1c]' },
     error: { text: 'Something went wrong. Please try again, or e-mail me directly.', cls: 'text-[#b91c1c]' },
+    quick: { text: 'Please check your message, then press Send once more.', cls: 'text-[#b45309]' },
   };
 
   // The places he has worked, taken from the résumé he keeps in the admin.
@@ -785,7 +791,7 @@ export default function Home() {
                 <Avatar src={t.avatar} name={t.name} className="h-9 w-9 shrink-0" />
                 <div className="min-w-0">
                   <div className="text-[14px] font-semibold leading-tight text-text-main">{t.name}</div>
-                  <div className="truncate text-[12px] tracking-[0.02em] text-text-muted md:text-[10px] md:uppercase md:tracking-[0.1em]">{t.role}</div>
+                  <div className="line-clamp-2 text-[12px] leading-snug tracking-[0.02em] text-text-muted">{t.role}</div>
                 </div>
               </figcaption>
             </figure>
@@ -892,9 +898,9 @@ export default function Home() {
         {/* CONTACT SECTION */}
         <section id="contact" className="px-3 pb-10 pt-4 md:px-6 md:pb-16 md:pt-6">
           <div className="mx-auto max-w-[1400px]">
-            <div className="home-on-dark relative overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#3f78ad_0%,#5f93c4_55%,#8fb6d9_100%)] px-4 py-5 md:rounded-[36px] md:px-10 md:py-8">
-              <div className="home-cloud home-cloud--a bottom-[-60px] left-[-120px] h-[200px] w-[620px]" aria-hidden="true" />
-              <div className="home-cloud home-cloud--b right-[-160px] top-[-70px] h-[220px] w-[720px]" aria-hidden="true" />
+            <div className="home-on-dark relative overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#2c6299_0%,#346ca2_55%,#3b74aa_100%)] px-4 py-5 md:rounded-[36px] md:px-10 md:py-8">
+              <div className="home-cloud home-cloud--a bottom-[-60px] right-[-120px] hidden h-[200px] w-[620px] lg:block" aria-hidden="true" />
+              <div className="home-cloud home-cloud--b right-[-160px] top-[-70px] hidden h-[220px] w-[720px] lg:block" aria-hidden="true" />
 
               <div className="relative grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-10">
                 <div className="flex flex-col">
@@ -904,7 +910,7 @@ export default function Home() {
                     </Reveal>
                     {title('contactLead') && (
                       <Reveal delay={0.13}>
-                        <p className="mt-2.5 max-w-xl text-[14px] leading-snug text-white/90 md:text-[15px]">{title('contactLead')}</p>
+                        <p className="mt-2.5 max-w-xl text-[14px] leading-snug text-white md:text-[15px]">{title('contactLead')}</p>
                       </Reveal>
                     )}
                   </div>
@@ -914,6 +920,7 @@ export default function Home() {
                 <Reveal from="right" delay={0.1} className="h-full">
                   <form
                     onSubmit={handleContactSubmit}
+                    onFocusCapture={markFormStarted}
                     aria-label="Contact form"
                     className="flex h-full flex-col gap-2.5 rounded-[20px] bg-white p-4 text-[#0d1117] shadow-[0_40px_60px_-30px_rgba(8,26,48,0.6)] md:p-5"
                   >

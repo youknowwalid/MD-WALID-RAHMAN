@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { m, AnimatePresence } from 'motion/react';
 import { Sparkles, LayoutGrid, Search, Eye, Filter, ShieldCheck, HelpCircle } from 'lucide-react';
@@ -40,12 +41,12 @@ export default function ResourcesPage() {
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
           >
-            <a 
-              href="/#resources" 
+            <Link
+              to="/#resources"
               className="text-xs font-semibold uppercase tracking-widest text-text-muted hover:text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] transition-colors flex min-h-11 items-center gap-2 w-fit"
             >
-              <span>← Back to Portfolio</span>
-            </a>
+              <span aria-hidden="true">←</span><span>Back to home</span>
+            </Link>
           </m.div>
         </div>
 
@@ -166,7 +167,7 @@ export default function ResourcesPage() {
                       <h2 className="text-lg md:text-xl font-semibold tracking-tight text-text-main mb-3 group-hover:text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] transition-colors duration-300 leading-tight">
                         {product.title}
                       </h2>
-                      <RichClamp text={product.description} className="text-gray-400 text-xs md:text-sm line-clamp-3 leading-relaxed mb-6" />
+                      <RichClamp text={product.description} className="text-text-muted text-xs md:text-sm line-clamp-3 leading-relaxed mb-6" />
                     </div>
 
                     <div className="border-t border-border-subtle pt-4 flex items-center justify-between">
