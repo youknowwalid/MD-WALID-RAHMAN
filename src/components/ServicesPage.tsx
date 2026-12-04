@@ -26,7 +26,7 @@ export default function ServicesPage() {
       <Seo title={extras?.title || heading} description={extras?.description || intro[0]} />
       <Navbar />
       <main className="mx-auto max-w-7xl px-6 pb-24 pt-32 md:pb-32 md:pt-40">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-text-muted">
+        <nav aria-label="Breadcrumb" className="mb-8 text-text-muted t-small">
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link to="/" className="inline-flex min-h-11 items-center hover:text-text-main">Home</Link></li>
             <li aria-hidden="true">/</li>
@@ -35,8 +35,8 @@ export default function ServicesPage() {
         </nav>
 
         <div className="mb-12 border-b border-border-subtle pb-12">
-          <h1 className="mb-4 text-4xl font-semibold leading-tight tracking-tight text-text-main md:text-6xl">{heading}</h1>
-          {intro.map((p, i) => <p key={i} className="max-w-2xl text-sm leading-relaxed text-text-muted md:text-base [&:not(:first-of-type)]:mt-3">{p}</p>)}
+          <h1 className="mb-4 text-text-main t-page">{heading}</h1>
+          {intro.map((p, i) => <p key={i} className="max-w-2xl text-text-muted [&:not(:first-of-type)]:mt-3 t-lead">{p}</p>)}
         </div>
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -60,9 +60,9 @@ export default function ServicesPage() {
                   />
                 )}
                 <span className="flex flex-1 flex-col px-3 pb-4 pt-4">
-                  <h2 className="text-lg font-medium tracking-tight">{s.name}</h2>
-                  {s.summary && <span className="mt-1.5 block text-sm leading-snug text-white/80">{s.summary}</span>}
-                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-accent">
+                  <h2 className="t-lead t-strong">{s.name}</h2>
+                  {s.summary && <span className="mt-1.5 block text-white/80 t-small">{s.summary}</span>}
+                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-accent t-small t-strong">
                     View service <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </span>

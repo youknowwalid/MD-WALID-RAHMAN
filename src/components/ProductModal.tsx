@@ -119,7 +119,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
     else if (distance < -minSwipeDistance) handlePrev();
   };
 
-  const buyCls = 'group flex min-h-14 flex-1 items-center justify-center gap-3 w-full bg-accent hover:opacity-90 text-black font-semibold py-4 px-6 rounded-2xl shadow-lg transition-all md:hover:-translate-y-0.5';
+  const buyCls = 'group flex min-h-14 flex-1 items-center justify-center gap-3 w-full bg-accent hover:opacity-90 text-black py-4 px-6 rounded-2xl shadow-lg transition-all md:hover:-translate-y-0.5 t-body t-strong';
 
   // Drawn straight into <body>: inside the page sections the popup was trapped beneath the navbar and the contact block.
   return createPortal(
@@ -179,7 +179,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
               />
             </button>
 
-            <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-xs text-white/90">
+            <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-white/90 t-label">
               <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
               Tap to zoom
             </span>
@@ -202,7 +202,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
                 >
                   <span className="text-xl font-bold">›</span>
                 </button>
-                <span className="pointer-events-none absolute top-4 left-4 rounded-md bg-black/75 border border-white/10 px-2 py-0.5 text-xs tabular-nums text-gray-300">
+                <span className="pointer-events-none absolute top-4 left-4 rounded-md bg-black/75 border border-white/10 px-2 py-0.5 tabular-nums text-gray-300 t-label">
                   {activeIndex + 1} / {images.length}
                 </span>
               </>
@@ -250,22 +250,22 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
         <div className="flex max-h-[60dvh] min-h-0 flex-none flex-col md:max-h-none md:w-2/5">
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-4 md:p-10 md:pb-6">
             <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <span className="text-xs font-bold text-accent uppercase tracking-widest px-2.5 py-1 bg-accent/10 rounded border border-accent/20">
+              <span className="text-accent px-2.5 py-1 bg-accent/10 rounded border border-accent/20 t-label t-caps">
                 Digital Resource
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-neutral-300">
+              <span className="inline-flex items-center gap-1.5 text-neutral-300 t-label">
                 <Shield className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
                 Secure file · Instant access
               </span>
             </div>
 
-            <h2 className="mb-3 text-xl font-semibold leading-tight tracking-tight text-white md:mb-5 md:text-3xl">
+            <h2 className="mb-3 text-white md:mb-5 t-card">
               {product.title}
             </h2>
 
             <div className="mb-5 hidden w-fit items-baseline gap-2 rounded-xl border border-white/5 bg-neutral-900/40 p-3 md:flex">
-              <span className="text-xs font-medium text-neutral-400">PRICE:</span>
-              <span className="text-2xl font-semibold text-accent tabular-nums">{product.price}</span>
+              <span className="text-neutral-400 t-label">PRICE:</span>
+              <span className="text-accent tabular-nums t-card">{product.price}</span>
             </div>
 
             <button
@@ -273,25 +273,25 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
               onClick={() => setDetailsOpen((v) => !v)}
               aria-expanded={detailsOpen}
               aria-controls={`product-details-${product.id}`}
-              className="mb-3 flex min-h-11 w-full items-center justify-between rounded-xl border border-white/10 px-4 text-sm font-semibold text-white md:hidden"
+              className="mb-3 flex min-h-11 w-full items-center justify-between rounded-xl border border-white/10 px-4 text-white md:hidden t-small t-strong"
             >
               Details
               <ChevronDown className={cn('h-4 w-4 transition-transform', detailsOpen && 'rotate-180')} aria-hidden="true" />
             </button>
 
             <div id={`product-details-${product.id}`} className={cn(detailsOpen ? 'block' : 'hidden', 'pb-2 md:block')}>
-              <h3 className="mb-2 hidden text-xs font-semibold uppercase tracking-wider text-neutral-400 md:block">Overview & Value</h3>
-              <RichText text={product.description} className="mb-5 text-sm leading-relaxed text-neutral-300" />
+              <h3 className="mb-2 hidden text-neutral-400 md:block t-label t-caps">Overview & Value</h3>
+              <RichText text={product.description} className="mb-5 text-neutral-300 t-body" />
               <div className="space-y-2 rounded-xl border border-white/5 bg-neutral-900/20 p-4">
-                <div className="flex items-start gap-2.5 text-xs text-neutral-400">
+                <div className="flex items-start gap-2.5 text-neutral-400 t-small">
                   <CheckCircle className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                   <span>Format: Secured High-Quality PDF File</span>
                 </div>
-                <div className="flex items-start gap-2.5 text-xs text-neutral-400">
+                <div className="flex items-start gap-2.5 text-neutral-400 t-small">
                   <CheckCircle className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                   <span>Pay with bKash or Nagad (Send Money)</span>
                 </div>
-                <div className="flex items-start gap-2.5 text-xs text-neutral-400">
+                <div className="flex items-start gap-2.5 text-neutral-400 t-small">
                   <CheckCircle className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                   <span>Download starts on the confirmation page as soon as your payment is verified; the link is also emailed to you</span>
                 </div>
@@ -302,7 +302,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
           {/* Always visible: price and Buy Now */}
           <div className="shrink-0 border-t border-white/10 bg-neutral-950 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:border-0 md:px-10 md:pb-10 md:pt-2">
             <div className="flex items-center gap-4">
-              <span className="text-2xl font-semibold text-accent tabular-nums md:hidden">{product.price}</span>
+              <span className="text-accent tabular-nums md:hidden t-card">{product.price}</span>
               {edition ? (
                 <Link id={`buy-now-btn-${product.id}`} to={`/checkout/${edition}`} className={buyCls}>
                   Buy Now
@@ -312,10 +312,10 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
                   Buy Now
                 </a>
               ) : (
-                <p className="flex-1 rounded-2xl border border-white/10 px-6 py-4 text-center text-sm text-neutral-300">Checkout link coming soon.</p>
+                <p className="flex-1 rounded-2xl border border-white/10 px-6 py-4 text-center text-neutral-300 t-small">Checkout link coming soon.</p>
               )}
             </div>
-            <p className="mt-3 hidden text-center text-xs uppercase leading-relaxed tracking-widest text-neutral-400 md:block">
+            <p className="mt-3 hidden text-center text-neutral-400 md:block t-label t-caps">
               bKash • Nagad • Verified in minutes
             </p>
           </div>

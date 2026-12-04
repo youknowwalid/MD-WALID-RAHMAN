@@ -136,7 +136,7 @@ export default function Navbar() {
                 url={link.url}
                 aria-current={isActive ? 'true' : undefined}
                 className={cn(
-                  'relative py-1 text-sm font-medium transition-all',
+                  'relative py-1 transition-all t-small t-strong',
                   styled
                     ? cn(
                         'home-navlink rounded-full px-3.5 py-2',
@@ -160,7 +160,7 @@ export default function Navbar() {
               <a
                 href={ctaHref}
                 {...(ctaExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="home-btn home-mag bg-accent px-6 py-3 text-[15px] text-[#0d1117] shadow-[0_10px_20px_-10px_rgba(0,0,0,0.45)]"
+                className="home-btn home-mag bg-accent px-6 py-3 text-[#0d1117] shadow-[0_10px_20px_-10px_rgba(0,0,0,0.45)] t-body t-strong"
               >
                 {config.globalCtaText}
               </a>
@@ -207,8 +207,8 @@ export default function Navbar() {
                   className={cn(
                     'block py-1.5 transition-all',
                     styled
-                      ? 'text-[26px] font-medium tracking-[-0.035em] text-[#0d1117] hover:text-[#0d1117]/60'
-                      : 'text-2xl font-black uppercase tracking-tighter text-text-muted hover:text-accent',
+                      ? 'text-[#0d1117] hover:text-[#0d1117]/60 t-card'
+                      : 'text-text-muted hover:text-accent t-card',
                   )}
                 >
                   {link.label}
@@ -220,7 +220,7 @@ export default function Navbar() {
                 href={ctaHref}
                 {...(ctaExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 onClick={() => setIsMenuOpen(false)}
-                className="home-btn w-full bg-accent px-7 py-4 text-[16px] text-[#0d1117] lg:hidden"
+                className="home-btn w-full bg-accent px-7 py-4 text-[#0d1117] lg:hidden t-body t-strong"
               >
                 {config.globalCtaText}
               </a>

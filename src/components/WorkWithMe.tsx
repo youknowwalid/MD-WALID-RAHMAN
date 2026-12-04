@@ -15,12 +15,12 @@ export default function WorkWithMe({ offers, heading, lead }: { offers: HireOffe
         <div className="mb-8 md:mb-12">
           <h2
             id="hire-heading"
-            className="flex items-center gap-4 text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] md:text-[2.8rem]"
+            className="flex items-center gap-4 t-section"
           >
             <span className="hidden h-9 w-1.5 rounded-full bg-accent md:block" aria-hidden="true" />
             {heading}
           </h2>
-          {lead && <p className="mt-3 max-w-xl text-[15px] text-text-muted md:text-[17px]">{lead}</p>}
+          {lead && <p className="mt-3 max-w-xl text-text-muted t-lead">{lead}</p>}
         </div>
 
         <div className={cn('grid gap-5 md:gap-7', shown.length > 1 && 'md:grid-cols-2')}>
@@ -49,7 +49,7 @@ export default function WorkWithMe({ offers, heading, lead }: { offers: HireOffe
                   {o.tag && (
                     <span
                       className={cn(
-                        'rounded-full px-4 py-1.5 text-[12px] font-medium md:text-[13px]',
+                        'rounded-full px-4 py-1.5 t-label',
                         o.dark ? 'bg-white/15 text-white' : 'bg-white text-text-main',
                       )}
                     >
@@ -58,13 +58,13 @@ export default function WorkWithMe({ offers, heading, lead }: { offers: HireOffe
                   )}
                 </div>
 
-                <h3 className="mt-6 text-[1.6rem] font-medium leading-tight tracking-[-0.03em] md:text-[2rem]">{o.name}</h3>
-                {o.description && <RichText text={o.description} className="mt-3 text-[15px] leading-relaxed text-text-muted md:text-[16px]" />}
+                <h3 className="mt-6 t-card">{o.name}</h3>
+                {o.description && <RichText text={o.description} className="mt-3 text-text-muted t-body" />}
 
                 {features.length > 0 && (
                   <ul className="mt-6 space-y-3">
                     {features.map((f, j) => (
-                      <li key={j} className="flex items-start gap-3 text-[15px]">
+                      <li key={j} className="flex items-start gap-3 t-body">
                         <span
                           className={cn(
                             'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full',
@@ -81,11 +81,11 @@ export default function WorkWithMe({ offers, heading, lead }: { offers: HireOffe
                 )}
 
                 {details.length > 0 && (
-                  <dl className={cn('mt-7 space-y-2.5 border-t pt-5 text-[14px] md:text-[15px]', o.dark ? 'border-white/15' : 'border-border-subtle')}>
+                  <dl className={cn('mt-7 space-y-2.5 border-t pt-5 t-small', o.dark ? 'border-white/15' : 'border-border-subtle')}>
                     {details.map((d, j) => (
                       <div key={j} className="flex items-baseline justify-between gap-6">
                         <dt className={o.dark ? 'text-white/60' : 'text-text-muted'}>{d.label}</dt>
-                        <dd className="text-right font-medium">{d.value}</dd>
+                        <dd className="text-right t-strong">{d.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -96,7 +96,7 @@ export default function WorkWithMe({ offers, heading, lead }: { offers: HireOffe
                     <a
                       href={href}
                       className={cn(
-                        'home-btn flex min-h-[56px] w-full items-center justify-center gap-2.5 whitespace-nowrap px-8 py-4 text-[16px] font-semibold',
+                        'home-btn flex min-h-[56px] w-full items-center justify-center gap-2.5 whitespace-nowrap px-8 py-4 t-body t-strong',
                         o.dark ? 'bg-accent text-[#0d1117]' : 'bg-[#0d1117] text-white',
                       )}
                     >

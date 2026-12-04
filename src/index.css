@@ -1,22 +1,7 @@
 @import "tailwindcss";
-@import "@fontsource/poppins/latin-400.css";
-@import "@fontsource/poppins/latin-500.css";
-@import "@fontsource/poppins/latin-600.css";
-@import "@fontsource/poppins/latin-700.css";
-@import "@fontsource/poppins/latin-800.css";
-@import "@fontsource/poppins/latin-900.css";
+@import "./typography.css";
 
-/* Metric-matched fallback so text does not jump when Poppins finishes loading. */
-@font-face {
-  font-family: "Poppins Fallback";
-  src: local("Arial");
-  size-adjust: 112.45%;
-  ascent-override: 93.6%;
-  descent-override: 31.2%;
-  line-gap-override: 8.9%;
-}
-
-/* Home-page typeface: Inter Tight (SIL Open Font License, see src/fonts/LICENSE-InterTight.txt).
+/* The site's one typeface: Inter Tight (SIL Open Font License, see src/fonts/LICENSE-InterTight.txt).
    Served from this site, never from Google, so the strict Content-Security-Policy in
    vercel.json (font-src 'self') allows it. Latin subset, ~22 kB a weight. */
 @font-face {
@@ -57,7 +42,7 @@
 }
 
 @theme {
-  --font-sans: "Poppins", "Poppins Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-tight: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, sans-serif;
   --color-accent: #f45901;
   --color-bg-dark: #0a0a0a;
@@ -279,7 +264,7 @@ main > section:nth-of-type(3n)::after { --glow: #f45901; right: -10%; left: auto
   justify-content: center;
   gap: 0.6rem;
   border-radius: 999px;
-  font-weight: 500;
+  font-weight: var(--type-weight-strong);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, background-color 0.3s, color 0.3s;
   will-change: transform;
 }
@@ -349,7 +334,7 @@ main > section:nth-of-type(3n)::after { --glow: #f45901; right: -10%; left: auto
   position: absolute;
   left: 1rem;
   top: 0.82rem;
-  font-size: 0.95rem;
+  font-size: var(--type-body);
   color: #5b6372;
   pointer-events: none;
   transition: top 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), font-size 0.22s, color 0.22s;
@@ -365,8 +350,8 @@ main > section:nth-of-type(3n)::after { --glow: #f45901; right: -10%; left: auto
 .home-field > textarea:focus + label,
 .home-field > textarea:not(:placeholder-shown) + label {
   top: 0.3rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--type-label);
+  letter-spacing: 0;
   color: #4b5563;
 }
 

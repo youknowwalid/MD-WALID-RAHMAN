@@ -27,8 +27,8 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
   return (
     <div className="mx-auto max-w-[1400px]">
       <div className="mx-auto mb-5 flex max-w-7xl items-baseline justify-between gap-4 md:mb-6">
-        <h2 className="text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] md:text-[2.6rem]">{heading}</h2>
-        {eyebrow && <span className="hidden text-[14px] tracking-[0.02em] text-text-muted md:block">{eyebrow}</span>}
+        <h2 className="t-section">{heading}</h2>
+        {eyebrow && <span className="hidden text-text-muted md:block t-small">{eyebrow}</span>}
       </div>
     <div className="home-on-dark relative overflow-hidden rounded-[28px] bg-[#0d1117] px-3.5 py-3.5 text-white md:rounded-[36px] md:px-6 md:py-5">
       <div className="home-skills-glow" aria-hidden="true" />
@@ -47,7 +47,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
               tabIndex={i === active ? 0 : -1}
               onClick={() => choose(i)}
               className={cn(
-                'flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-1 text-[13.5px] font-medium transition-colors md:h-11 md:gap-2 md:text-[15px]',
+                'flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-1 transition-colors md:h-11 md:gap-2 t-small t-strong',
                 i === active ? 'bg-accent text-[#0d1117]' : 'text-white/80 hover:text-white',
               )}
             >
@@ -69,7 +69,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
               <Link
                 key={item}
                 to={to}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-accent/60 bg-accent/10 px-2.5 text-[12px] font-medium text-white transition-colors hover:bg-accent/20 md:h-10 md:gap-2 md:px-4 md:text-[14.5px]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-accent/60 bg-accent/10 px-2.5 text-white transition-colors hover:bg-accent/20 md:h-10 md:gap-2 md:px-4 t-small t-strong"
               >
                 {item}
                 <ArrowUpRight className="h-3.5 w-3.5 text-accent md:h-4 md:w-4" aria-hidden="true" />
@@ -83,7 +83,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
               aria-pressed={on}
               onClick={() => setPicked(on ? null : item)}
               className={cn(
-                'inline-flex h-8 items-center rounded-full border px-2.5 text-[12px] font-medium transition-colors md:h-10 md:gap-2 md:px-4 md:text-[14.5px]',
+                'inline-flex h-8 items-center rounded-full border px-2.5 transition-colors md:h-10 md:gap-2 md:px-4 t-small t-strong',
                 on ? 'border-accent bg-accent/15 text-accent' : 'border-white/[0.14] bg-white/[0.06] text-white hover:border-white/30',
               )}
             >

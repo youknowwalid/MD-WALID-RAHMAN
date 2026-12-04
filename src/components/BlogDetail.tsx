@@ -103,7 +103,7 @@ export default function BlogDetail() {
 
           {/* Header */}
           <div className="mb-12">
-            <div className="flex flex-wrap items-center gap-6 text-xs text-text-muted uppercase font-semibold mb-6">
+            <div className="flex flex-wrap items-center gap-6 text-text-muted mb-6 t-label t-caps">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-accent" />
                 {post.date}
@@ -117,10 +117,10 @@ export default function BlogDetail() {
                 {readingMinutes(post.content || post.excerpt)} min read
               </div>
             </div>
-            <h1 className="text-4xl md:text-6xl font-semibold leading-tight tracking-tight mb-8">
+            <h1 className="mb-8 t-page">
               {post.title}
             </h1>
-            <p className="text-xl text-text-muted italic border-l-4 border-accent pl-6 mb-12">
+            <p className="text-text-muted italic border-l-4 border-accent pl-6 mb-12 t-lead">
               {post.excerpt}
             </p>
           </div>
@@ -133,13 +133,13 @@ export default function BlogDetail() {
           {/* Content */}
           <div className="grid lg:grid-cols-4 gap-12">
             <div className="lg:col-span-3">
-              <article className="max-w-none text-text-main text-lg leading-relaxed space-y-6">
+              <article className="max-w-none text-text-main space-y-6 t-lead">
                 {blocks.length === 0 && <p>Content coming soon...</p>}
                 {blocks.map((b, i) =>
                   b.type === 'h' ? (
-                    b.level - baseLevel + 2 <= 2 ? <h2 key={i} className="text-3xl font-semibold mt-10"><RichInline text={b.text} /></h2>
-                    : b.level - baseLevel + 2 === 3 ? <h3 key={i} className="text-2xl font-semibold mt-8"><RichInline text={b.text} /></h3>
-                    : <h4 key={i} className="text-xl font-bold mt-6"><RichInline text={b.text} /></h4>
+                    b.level - baseLevel + 2 <= 2 ? <h2 key={i} className="mt-10 t-section"><RichInline text={b.text} /></h2>
+                    : b.level - baseLevel + 2 === 3 ? <h3 key={i} className="mt-8 t-card"><RichInline text={b.text} /></h3>
+                    : <h4 key={i} className="mt-6 t-lead t-strong"><RichInline text={b.text} /></h4>
                   ) : b.type === 'ul' ? (
                     <ul key={i} className="list-disc pl-6 space-y-2">{b.items.map((it, j) => <li key={j}><RichInline text={it} /></li>)}</ul>
                   ) : (
@@ -152,7 +152,7 @@ export default function BlogDetail() {
               {post.tags && post.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-12 pt-12 border-t border-border-subtle">
                   {post.tags.map(tag => (
-                    <span key={tag} className="px-4 py-1 bg-border-subtle rounded-full text-sm text-text-muted hover:text-accent transition-colors cursor-default">
+                    <span key={tag} className="px-4 py-1 bg-border-subtle rounded-full text-text-muted hover:text-accent transition-colors cursor-default t-small">
                       #{tag}
                     </span>
                   ))}
@@ -163,17 +163,17 @@ export default function BlogDetail() {
             {/* Sidebar */}
             <div className="space-y-10">
               <div className="p-8 bg-bg-card rounded-3xl border border-border-subtle sticky top-32">
-                <h2 className="text-lg font-semibold mb-6">Share Article</h2>
+                <h2 className="mb-6 t-body t-strong">Share Article</h2>
                 <div className="flex lg:flex-col gap-4">
                   {([['twitter', Twitter, 'Twitter'], ['facebook', Facebook, 'Facebook'], ['linkedin', Linkedin, 'LinkedIn']] as const).map(([net, Icon, label]) => (
                     <button key={net} type="button" onClick={() => share(net)} aria-label={`Share on ${label}`} className="flex items-center gap-3 p-3 bg-bg-card rounded-xl hover:bg-accent hover:text-[#0d1117] transition-all group w-full">
                       <Icon className="w-5 h-5 group-hover:scale-110 transition-transform" aria-hidden="true" />
-                      <span className="text-xs font-bold hidden lg:inline">{label}</span>
+                      <span className="hidden lg:inline t-label">{label}</span>
                     </button>
                   ))}
                   <button type="button" onClick={copyLink} className="flex items-center gap-3 p-3 bg-bg-card rounded-xl hover:bg-accent hover:text-[#0d1117] transition-all group w-full" aria-label="Copy link">
                     <Share2 className="w-5 h-5 group-hover:scale-110 transition-transform" aria-hidden="true" />
-                    <span className="text-xs font-bold hidden lg:inline" role="status">{copied ? 'Link copied!' : 'Copy Link'}</span>
+                    <span className="hidden lg:inline t-label" role="status">{copied ? 'Link copied!' : 'Copy Link'}</span>
                   </button>
                 </div>
               </div>

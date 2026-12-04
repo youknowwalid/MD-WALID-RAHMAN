@@ -8,9 +8,9 @@ import { useProducts } from '../lib/products';
 import { formatBdt, submitErrorMessage, submitOrder } from '../lib/payments';
 import { useCheckoutConfig } from '../lib/useCheckoutConfig';
 
-const field = 'w-full min-h-12 bg-white border border-[#868d97] rounded-xl px-4 py-3.5 text-base text-text-main placeholder:text-text-muted focus:border-text-main outline-none transition-colors aria-[invalid=true]:border-[#b91c1c]';
-const hint = 'mt-1.5 text-xs text-text-muted';
-const fieldError = 'mt-1.5 flex items-start gap-1.5 text-sm font-medium text-[#b91c1c]';
+const field = 'w-full min-h-12 bg-white border border-[#868d97] rounded-xl px-4 py-3.5 text-text-main placeholder:text-text-muted focus:border-text-main outline-none transition-colors aria-[invalid=true]:border-[#b91c1c] t-body';
+const hint = 'mt-1.5 text-text-muted t-small';
+const fieldError = 'mt-1.5 flex items-start gap-1.5 text-[#b91c1c] t-small t-strong';
 
 type Field = 'email' | 'sender' | 'trxId';
 const FIELD_ORDER: Field[] = ['email', 'sender', 'trxId'];
@@ -36,7 +36,7 @@ function checkField(name: Field, value: string): string {
   if (!trx) return 'Enter the Transaction ID (TrxID) from your SMS.';
   return /^[A-Za-z0-9]{6,20}$/.test(trx) ? '' : 'A TrxID is 6 to 20 letters and numbers. Copy it from the SMS.';
 }
-const label = 'block text-sm font-semibold text-text-main mb-2';
+const label = 'block text-text-main mb-2 t-small t-strong';
 
 function CopyButton({ value, name }: { value: string; name: string }) {
   const [copied, setCopied] = useState(false);
@@ -61,7 +61,7 @@ function CopyButton({ value, name }: { value: string; name: string }) {
     <button
       type="button"
       onClick={copy}
-      className="flex w-full items-center justify-center gap-2 bg-accent text-black font-semibold text-[15px] px-5 min-h-12 rounded-xl hover:opacity-90 transition-opacity sm:w-auto sm:shrink-0"
+      className="flex w-full items-center justify-center gap-2 bg-accent text-black px-5 min-h-12 rounded-xl hover:opacity-90 transition-opacity sm:w-auto sm:shrink-0 t-body t-strong"
       aria-label={`Copy ${name} number`}
     >
       {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
@@ -109,8 +109,8 @@ export default function CheckoutPage() {
         <Seo title="Checkout" noindex />
         <Navbar />
         <main className="pt-32 pb-20 px-6 max-w-xl mx-auto text-center">
-          <h1 className="text-3xl font-semibold mb-4">{shop && item ? 'Checkout is not available right now' : 'We couldn\'t find that product'}</h1>
-          <Link to="/resources" className="inline-block bg-accent text-black font-semibold py-3 px-6 rounded-2xl">Back to the products</Link>
+          <h1 className="mb-4 t-page">{shop && item ? 'Checkout is not available right now' : 'We couldn\'t find that product'}</h1>
+          <Link to="/resources" className="inline-block bg-accent text-black py-3 px-6 rounded-2xl t-body t-strong">Back to the products</Link>
         </main>
         <Footer />
       </div>
@@ -171,17 +171,17 @@ export default function CheckoutPage() {
       <Seo title="Checkout" description={`Pay with ${walletNames} and download your purchase.`} noindex />
       <Navbar />
       <main className="pt-28 pb-20 px-6 max-w-2xl mx-auto">
-        <h1 className="text-3xl md:text-4xl font-semibold tracking-tight mb-2">Checkout</h1>
+        <h1 className="mb-2 t-page">Checkout</h1>
         <p className="text-text-muted mb-8">{title}</p>
 
         <div className="mb-10 sm:mb-6 sm:bg-bg-card sm:border sm:border-border-subtle sm:rounded-3xl sm:p-8">
           <div className="flex items-baseline justify-between gap-4 mb-6">
-            <span className="text-sm font-semibold text-text-main">Amount to send</span>
-            <span className="text-3xl font-semibold tracking-tight text-text-main tabular-nums">{formatBdt(price)}</span>
+            <span className="text-text-main t-small t-strong">Amount to send</span>
+            <span className="text-text-main tabular-nums t-card">{formatBdt(price)}</span>
           </div>
 
-          <h2 className="mb-2 flex items-center gap-3 text-lg font-semibold"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-[15px] text-[#0d1117]" aria-hidden="true">1</span>Send the money</h2>
-          <p className="text-sm text-text-muted mb-5">
+          <h2 className="mb-2 flex items-center gap-3 t-card"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-[#0d1117] t-body t-strong" aria-hidden="true">1</span>Send the money</h2>
+          <p className="text-text-muted mb-5 t-body">
             Open your {walletNames} app, choose <strong className="text-text-main">Send Money</strong> (not Payment or Cash Out), and send exactly{' '}
             <strong className="text-text-main">{formatBdt(price)}</strong> to one of these numbers.
           </p>
@@ -189,19 +189,19 @@ export default function CheckoutPage() {
             {wallets.map((w) => (
               <li key={w.id} className="flex flex-col gap-3 bg-bg-card border border-border-subtle rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-xs uppercase tracking-wider text-text-muted font-bold">{w.name} · Send Money</p>
-                  <p className="mt-1 text-2xl font-semibold tabular-nums tracking-wide text-text-main select-all" data-testid={`wallet-${w.id}`}>{w.number}</p>
+                  <p className="text-text-muted t-label t-caps">{w.name} · Send Money</p>
+                  <p className="mt-1 tabular-nums text-text-main select-all t-card" data-testid={`wallet-${w.id}`}>{w.number}</p>
                 </div>
                 <CopyButton value={w.number} name={w.name} />
               </li>
             ))}
           </ul>
-          <p className="text-xs text-text-muted">After sending, you will get an SMS from the app with a <strong className="text-text-main">Transaction ID (TrxID)</strong>. You need it for the next step.</p>
+          <p className="text-text-muted t-small">After sending, you will get an SMS from the app with a <strong className="text-text-main">Transaction ID (TrxID)</strong>. You need it for the next step.</p>
         </div>
 
         <form onSubmit={submit} className="sm:bg-bg-card sm:border sm:border-border-subtle sm:rounded-3xl sm:p-8" noValidate>
-          <h2 className="mb-2 flex items-center gap-3 text-lg font-semibold"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-[15px] text-[#0d1117]" aria-hidden="true">2</span>Confirm your payment</h2>
-          <p className="text-sm text-text-muted mb-6">We check your payment automatically, usually within a minute, and you can download your purchase right away.</p>
+          <h2 className="mb-2 flex items-center gap-3 t-card"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-[#0d1117] t-body t-strong" aria-hidden="true">2</span>Confirm your payment</h2>
+          <p className="text-text-muted mb-6 t-body">We check your payment automatically, usually within a minute, and you can download your purchase right away.</p>
 
           <div className="space-y-5">
             <div>
@@ -215,7 +215,7 @@ export default function CheckoutPage() {
               <legend className={label}>Which wallet did you pay with?</legend>
               <div className="grid grid-cols-2 gap-3">
                 {wallets.map((w) => (
-                  <label key={w.id} className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border px-4 py-3 text-[15px] font-bold cursor-pointer transition-colors ${selected.id === w.id ? 'border-accent bg-accent/10 text-text-main' : 'border-border-subtle text-text-main hover:border-white/30'}`}>
+                  <label key={w.id} className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border px-4 py-3 cursor-pointer transition-colors t-body t-strong ${selected.id === w.id ? 'border-accent bg-accent/10 text-text-main' : 'border-border-subtle text-text-main hover:border-white/30'}`}>
                     <input type="radio" name="wallet" value={w.id} checked={selected.id === w.id} onChange={() => setWallet(w.id)} className="h-5 w-5 accent-accent" />
                     {w.name}
                   </label>
@@ -244,7 +244,7 @@ export default function CheckoutPage() {
           </div>
 
           {error && (
-            <div role="alert" className="mt-5 flex items-start gap-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 text-sm font-medium text-[#991b1b]">
+            <div role="alert" className="mt-5 flex items-start gap-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 text-[#991b1b] t-small t-strong">
               <AlertTriangle className="w-5 h-5 shrink-0 text-[#b91c1c]" aria-hidden="true" />
               <span>{error}</span>
             </div>
@@ -253,13 +253,13 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={busy}
-            className="mt-6 flex items-center justify-center gap-3 w-full min-h-14 bg-accent hover:opacity-90 disabled:opacity-60 text-black font-semibold py-4 px-6 rounded-2xl shadow-lg transition-all"
+            className="mt-6 flex items-center justify-center gap-3 w-full min-h-14 bg-accent hover:opacity-90 disabled:opacity-60 text-black py-4 px-6 rounded-2xl shadow-lg transition-all t-body t-strong"
           >
             {busy && <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />}
             {busy ? 'Checking…' : "I've paid, verify my payment"}
           </button>
 
-          <p className="mt-5 flex items-start gap-2 text-xs text-text-muted">
+          <p className="mt-5 flex items-start gap-2 text-text-muted t-small">
             <ShieldCheck className="w-4 h-4 shrink-0 text-accent" aria-hidden="true" />
             <span>Your payment is matched with the SMS from the {selected.name} app. If something does not match, we confirm it by hand and email you. {supportEmail && <>Questions? <a className="underline hover:text-text-main" href={`mailto:${supportEmail}`}>{supportEmail}</a></>}</span>
           </p>

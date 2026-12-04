@@ -23,9 +23,9 @@ function Portrait({ m, big }: { m: TeamMember; big?: boolean }) {
 function Details({ m }: { m: TeamMember }) {
   return (
     <>
-      <div className="text-[1.5rem] font-medium leading-tight tracking-[-0.03em] text-text-main md:text-[1.75rem]">{m.name}</div>
-      {m.role && <div className="mt-0.5 text-[14px] text-text-muted">{m.role}</div>}
-      {m.quote && <RichClamp text={m.quote} className="mt-4 line-clamp-3 min-h-[4.5rem] text-[15px] leading-[1.6] text-[#2d3440]" />}
+      <div className="text-text-main t-lead t-strong">{m.name}</div>
+      {m.role && <div className="mt-0.5 text-text-muted t-small">{m.role}</div>}
+      {m.quote && <RichClamp text={m.quote} className="mt-4 line-clamp-3 min-h-[4.5rem] text-[#2d3440] t-body" />}
     </>
   );
 }
@@ -87,7 +87,7 @@ export default function TeamDeck({ members }: { members: TeamMember[] }) {
         <div className="mt-6 flex items-center justify-center gap-3 md:justify-start">
           <button type="button" onClick={() => go(-1)} aria-label="Previous team member" className="grid h-11 w-11 place-items-center rounded-full border border-border-subtle bg-white text-text-main transition hover:bg-accent"><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
           <button type="button" onClick={() => go(1)} aria-label="Next team member" className="grid h-11 w-11 place-items-center rounded-full border border-border-subtle bg-white text-text-main transition hover:bg-accent"><ChevronRight className="h-5 w-5" aria-hidden="true" /></button>
-          <span className="ml-1 text-[13px] text-text-muted" aria-hidden="true">{active + 1} / {n}</span>
+          <span className="ml-1 text-text-muted t-small" aria-hidden="true">{active + 1} / {n}</span>
         </div>
       </div>
     </div>

@@ -47,14 +47,14 @@ export default function ArticlesPage() {
       <Navbar />
 
       <main className="min-h-[100svh] max-w-7xl mx-auto px-6 pt-32 pb-24 md:pt-40 md:pb-32">
-        <a href="/#blog" className="mb-8 flex min-h-11 w-fit items-center text-xs font-semibold uppercase tracking-widest text-text-muted transition-colors hover:text-[color-mix(in_srgb,var(--color-accent)_55%,#000)]">
+        <a href="/#blog" className="mb-8 flex min-h-11 w-fit items-center text-text-muted transition-colors hover:text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] t-label t-caps">
           ← Back to Portfolio
         </a>
 
         <div className="mb-12 flex flex-col justify-between gap-8 border-b border-border-subtle pb-12 lg:flex-row lg:items-end">
           <div>
-            <h1 className="mb-4 text-4xl font-semibold leading-tight tracking-tight text-text-main md:text-6xl">Articles</h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-text-muted md:text-base">
+            <h1 className="mb-4 text-text-main t-page">Articles</h1>
+            <p className="max-w-2xl text-text-muted t-lead">
               Everything I have written on brand, marketing, web and AI, newest first.
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function ArticlesPage() {
               placeholder="Search articles..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-full border border-border-subtle bg-bg-card py-3.5 pl-11 pr-4 text-base font-medium text-text-main placeholder-[#5b6270] outline-none transition-all hover:bg-white focus:border-accent md:text-sm"
+              className="w-full rounded-full border border-border-subtle bg-bg-card py-3.5 pl-11 pr-4 text-text-main placeholder-[#5b6270] outline-none transition-all hover:bg-white focus:border-accent t-body"
             />
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function ArticlesPage() {
           <p className="py-24 text-center text-text-muted">No articles match "{query}".</p>
         ) : (
           <>
-            <p className="mb-6 text-sm text-text-muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'}</p>
+            <p className="mb-6 text-text-muted t-small" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'}</p>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((post, i) => (
                 <article key={post.id || post.slug || post.title} className="group h-full">
@@ -90,13 +90,13 @@ export default function ArticlesPage() {
                     className="flex h-full min-h-56 flex-col justify-between rounded-3xl border border-border-subtle bg-bg-card p-6 transition-all hover:-translate-y-1 hover:border-[#0d1117]/15"
                   >
                     <div>
-                      <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-text-muted">
+                      <span className="text-text-muted t-label t-caps">
                         {post.date || String(i + 1).padStart(2, '0')}
                       </span>
-                      <h2 className="mt-2 line-clamp-3 text-xl font-semibold leading-tight tracking-tight text-text-main">{post.title}</h2>
-                      <p className="mt-3 line-clamp-3 text-sm leading-snug text-text-muted">{post.excerpt}</p>
+                      <h2 className="mt-2 line-clamp-3 text-text-main t-lead t-strong">{post.title}</h2>
+                      <p className="mt-3 line-clamp-3 text-text-muted t-small">{post.excerpt}</p>
                     </div>
-                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-text-main">
+                    <span className="mt-6 inline-flex items-center gap-2 text-text-main t-small t-strong">
                       <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-[#0d1117]" aria-hidden="true"><ArrowUpRight className="h-3.5 w-3.5" /></span>
                       Read article
                     </span>
@@ -109,7 +109,7 @@ export default function ArticlesPage() {
                 <button
                   type="button"
                   onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                  className="min-h-11 rounded-full border border-[#0d1117]/15 px-8 py-3 text-sm font-medium text-text-main transition-colors hover:bg-white hover:text-black"
+                  className="min-h-11 rounded-full border border-[#0d1117]/15 px-8 py-3 text-text-main transition-colors hover:bg-white hover:text-black t-body t-strong"
                 >
                   Load more
                 </button>

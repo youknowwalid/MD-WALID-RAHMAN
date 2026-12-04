@@ -36,8 +36,10 @@ Single-page portfolio and small store. The design is open to change; nothing her
 5. `src/lib/admin.ts` — the only file that uses `@supabase/supabase-js` (sign-in, saving, uploads); loaded only on `/admin`.
 
 ## Performance rules
-- Fonts are self-hosted (`@fontsource/poppins` 400–900; Inter Tight 400/500/600/700 in `src/fonts`, latin
-  subset) with metric-matched fallbacks. No third-party font requests: `vercel.json` allows styles and fonts
+- One typeface: Inter Tight, self-hosted in `src/fonts` (latin subset) with a metric-matched fallback; 400 and
+  600 are preloaded. Poppins is no longer loaded. Text sizes come only from the type scale in
+  `src/typography.css` (roles `t-label`, `t-small`, `t-body`, `t-lead`, `t-card`, `t-section`, `t-page`, plus
+  `t-strong` and `t-caps`); do not add one-off font sizes. No third-party font requests: `vercel.json` allows styles and fonts
   only from this site, so a Google Fonts link would be refused by the browser.
 - Animations use `<m.*>` inside `<LazyMotion>` (see `App.tsx`); do not import the full `motion` component (`strict` mode throws).
 - List queries on the home page ask only for the columns the cards show (`listRows(collection, columns)`).

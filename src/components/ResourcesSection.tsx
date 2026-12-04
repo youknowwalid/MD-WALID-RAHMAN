@@ -40,7 +40,7 @@ export default function ResourcesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-          className="mb-8 text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] text-text-main md:text-[2.6rem]"
+          className="mb-8 text-text-main t-section"
         >
           {(config.sectionTitles?.resources || '').trim() || DEFAULT_SECTION_TITLES.resources}
         </m.h2>
@@ -66,18 +66,18 @@ export default function ResourcesSection() {
               </div>
 
               <div className="flex flex-col">
-                <h3 className="line-clamp-2 text-[22px] font-semibold leading-[1.14] sm:line-clamp-none sm:text-[26px] tracking-[-0.03em] text-text-main">
+                <h3 className="line-clamp-2 sm:line-clamp-none text-text-main t-card">
                   {product.shortTitle || product.title}
                 </h3>
-                <p className="mt-2 line-clamp-3 flex-grow text-[15px] leading-relaxed text-text-muted sm:mt-3 sm:line-clamp-4 sm:text-[16px]">
+                <p className="mt-2 line-clamp-3 flex-grow text-text-muted sm:mt-3 sm:line-clamp-4 t-body">
                   {plain(product.description)}
                 </p>
                 <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-                  <span className="text-[22px] sm:text-[28px] font-semibold tracking-[-0.03em] text-text-main">{product.price}</span>
+                  <span className="text-text-main t-card">{product.price}</span>
                   <button
                     type="button"
                     onClick={() => setActiveProduct(product)}
-                    className="home-btn home-mag min-h-[52px] w-full justify-center whitespace-nowrap bg-[#0d1117] px-6 py-3.5 text-[15px] text-white sm:w-auto"
+                    className="home-btn home-mag min-h-[52px] w-full justify-center whitespace-nowrap bg-[#0d1117] px-6 py-3.5 text-white sm:w-auto t-body t-strong"
                   >
                     <Eye className="h-4 w-4" aria-hidden="true" />
                     Quick View
@@ -110,7 +110,7 @@ export default function ResourcesSection() {
           <Link
             id="resources-see-all-btn"
             to="/resources"
-            className="home-btn home-mag border border-[#0d1117]/15 px-8 py-4 text-[16px] text-text-main hover:bg-[#0d1117] hover:text-white"
+            className="home-btn home-mag border border-[#0d1117]/15 px-8 py-4 text-text-main hover:bg-[#0d1117] hover:text-white t-body t-strong"
           >
             See All Digital Products
           </Link>

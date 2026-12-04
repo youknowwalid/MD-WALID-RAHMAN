@@ -36,7 +36,7 @@ export default function Footer() {
                   <Photo src={config.footerLogo} widths={[256]} sizes="100px" alt="" width={100} height={32} loading="lazy" decoding="async" className="h-8 w-auto" />
                 </Link>
               )}
-              <p className="text-text-muted text-sm max-w-sm leading-relaxed md:[&:not(:first-child)]:mt-2">{config.brandTagline}</p>
+              <p className="text-text-muted max-w-sm md:[&:not(:first-child)]:mt-2 t-small">{config.brandTagline}</p>
             </div>
 
             {socials.length > 0 && (
@@ -59,17 +59,17 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col md:col-span-6 lg:col-span-3">
-            <h2 className="text-text-main font-bold mb-3 text-base">Contact Info</h2>
+            <h2 className="text-text-main mb-3 t-body t-strong">Contact Info</h2>
             <ul className="flex flex-col md:flex-1 md:justify-between md:gap-2.5">
               {config.officeAddress && (
-                <li className="text-text-muted flex min-h-11 items-center gap-3 text-sm lg:min-h-7">
+                <li className="text-text-muted flex min-h-11 items-center gap-3 lg:min-h-7 t-small">
                   <MapPin className="w-4 h-4 text-accent/70 shrink-0" aria-hidden="true" />
                   {config.officeAddress}
                 </li>
               )}
               {config.contactEmail && (
                 <li>
-                  <a href={`mailto:${config.contactEmail}`} className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-7">
+                  <a href={`mailto:${config.contactEmail}`} className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 group min-h-11 lg:min-h-7 t-small">
                     <Mail className="w-4 h-4 text-accent/70 group-hover:text-accent shrink-0" aria-hidden="true" />
                     {config.contactEmail}
                   </a>
@@ -77,7 +77,7 @@ export default function Footer() {
               )}
               {config.officePhone && (
                 <li>
-                  <a href={`tel:${phoneDigits}`} className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-7">
+                  <a href={`tel:${phoneDigits}`} className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 group min-h-11 lg:min-h-7 t-small">
                     <Phone className="w-4 h-4 text-accent/70 group-hover:text-accent shrink-0" aria-hidden="true" />
                     {config.officePhone}
                   </a>
@@ -85,7 +85,7 @@ export default function Footer() {
               )}
               {hero.cvUrl && (
                 <li>
-                  <a href={hero.cvUrl} download target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 text-sm group min-h-11 lg:min-h-7">
+                  <a href={hero.cvUrl} download target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-accent transition-colors flex items-center gap-3 group min-h-11 lg:min-h-7 t-small">
                     <Download className="w-4 h-4 text-accent/70 group-hover:text-accent shrink-0" aria-hidden="true" />
                     Download My Resume
                   </a>
@@ -98,8 +98,8 @@ export default function Footer() {
         </div>
 
         <div className="pt-4 border-t border-border-subtle flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
-          <p className="text-text-muted text-sm text-center md:text-left">{config.copyrightText}</p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0 text-sm font-medium">
+          <p className="text-text-muted text-center md:text-left t-small">{config.copyrightText}</p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0 t-small">
             {hasServices && (<>
               <li><Link to="/services" className="inline-flex min-h-11 items-center lg:min-h-7 text-text-muted hover:text-accent transition-colors">{config.servicesHeading.trim() || 'Services'}</Link></li>
               <li aria-hidden="true" className="hidden text-text-muted/40 sm:block">•</li>

@@ -1,0 +1,61 @@
+/* Type scale: one set of sizes for the whole public site.
+   About a 1.25 ratio from a 16px base, rounded to whole pixels. Every piece of text uses one role below,
+   so the same kind of text has the same size, weight, line height and letter spacing on every page.
+   Two weights only: 400 for reading, 600 for headings, labels, buttons and emphasis.
+
+   Role      Phone   Desktop (768px+)
+   label     12      12       uppercase eyebrows, badges, chips, small captions
+   small     14      14       meta lines, compact-card descriptions, header/footer links, hints
+   body      16      16       paragraphs, form fields, buttons, FAQ, quotes
+   lead      18      20       intro paragraphs, compact card titles, article body
+   card      20      24       titles of large cards and panels
+   section   32      40       section titles
+   page      40      48       page titles (h1)
+   The home hero greeting keeps its own screen-width scaling (src/hero.css). */
+
+:root {
+  --type-label: 12px;
+  --type-small: 14px;
+  --type-body: 16px;
+  --type-lead: 18px;
+  --type-card: 20px;
+  --type-section: 32px;
+  --type-page: 40px;
+
+  --type-weight-regular: 400;
+  --type-weight-strong: 600;
+
+  --type-leading-heading: 1.1;
+  --type-leading-card: 1.2;
+  --type-leading-label: 1.4;
+  --type-leading-text: 1.5;
+
+  --type-tracking-heading: -0.02em;
+  --type-tracking-label: 0.05em;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --type-lead: 20px;
+    --type-card: 24px;
+    --type-section: 40px;
+    --type-page: 48px;
+  }
+}
+
+.t-label   { font-size: var(--type-label);   line-height: var(--type-leading-label);   font-weight: var(--type-weight-strong);  letter-spacing: 0; }
+.t-small   { font-size: var(--type-small);   line-height: var(--type-leading-text);    font-weight: var(--type-weight-regular); letter-spacing: 0; }
+.t-body    { font-size: var(--type-body);    line-height: var(--type-leading-text);    font-weight: var(--type-weight-regular); letter-spacing: 0; }
+.t-lead    { font-size: var(--type-lead);    line-height: var(--type-leading-text);    font-weight: var(--type-weight-regular); letter-spacing: 0; }
+.t-card    { font-size: var(--type-card);    line-height: var(--type-leading-card);    font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-heading); }
+.t-section { font-size: var(--type-section); line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-heading); }
+.t-page    { font-size: var(--type-page);    line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-heading); }
+
+/* Modifiers: emphasis in the strong weight, and open spacing for uppercase labels. */
+.t-strong { font-weight: var(--type-weight-strong); }
+.t-caps { text-transform: uppercase; letter-spacing: var(--type-tracking-label); }
+
+/* Bold text inside paragraphs (rich text, <strong>, <b>) uses the same strong weight, not a third one. */
+.home-v2 strong,
+.home-v2 b,
+.home-v2 .font-bold { font-weight: var(--type-weight-strong); }

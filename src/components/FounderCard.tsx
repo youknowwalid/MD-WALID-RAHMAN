@@ -54,7 +54,7 @@ function StoryPopup({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const ctaCls = 'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-semibold text-black transition-opacity hover:opacity-90 sm:w-auto';
+  const ctaCls = 'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-black transition-opacity hover:opacity-90 sm:w-auto t-body t-strong';
 
   return createPortal(
     <div
@@ -84,10 +84,10 @@ function StoryPopup({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6 md:p-8">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent">{config.founderLabel}</p>
-          <h2 id="founder-story-title" className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{config.founderName}</h2>
-          {config.founderRole && <p className="mt-1 text-sm text-white/60">{config.founderRole}</p>}
-          <RichText text={config.founderStory} className="mt-5 text-[15px] leading-relaxed text-white/75" />
+          <p className="text-accent t-label t-caps">{config.founderLabel}</p>
+          <h2 id="founder-story-title" className="mt-2 t-card">{config.founderName}</h2>
+          {config.founderRole && <p className="mt-1 text-white/60 t-small">{config.founderRole}</p>}
+          <RichText text={config.founderStory} className="mt-5 text-white/75 t-body" />
           {ctaUrl && config.founderCtaText && (
             <div className="mt-7">
               {ctaUrl.startsWith('/') ? (
@@ -125,12 +125,12 @@ export default function FounderCard({ className = '' }: { className?: string }) 
 
       {/* On a phone these sit directly in the card's grid; on a wide screen they form one column beside the photo. */}
       <div className="contents md:flex md:min-w-0 md:flex-1 md:flex-col md:justify-center md:gap-2">
-        <p className="self-end text-[11px] font-medium uppercase tracking-[0.14em] text-accent md:order-1 md:self-auto">{config.founderLabel}</p>
-        <p className="self-start text-sm text-text-main md:order-3 md:self-auto">
-          <span className="font-medium">{config.founderName}</span>
+        <p className="self-end text-accent md:order-1 md:self-auto t-label t-caps">{config.founderLabel}</p>
+        <p className="self-start text-text-main md:order-3 md:self-auto t-small">
+          <span className="t-strong">{config.founderName}</span>
           {config.founderRole && <span className="text-text-muted"> · {config.founderRole}</span>}
         </p>
-        <blockquote className="col-span-2 text-[15px] font-medium leading-snug tracking-tight text-text-main md:order-2 md:col-span-1">
+        <blockquote className="col-span-2 text-text-main md:order-2 md:col-span-1 t-body t-strong">
           “{config.founderQuote}”
         </blockquote>
         {hasStory && (
@@ -138,7 +138,7 @@ export default function FounderCard({ className = '' }: { className?: string }) 
             type="button"
             aria-haspopup="dialog"
             onClick={() => setOpen(true)}
-            className="col-span-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/50 px-4 text-sm font-medium text-text-main transition-colors hover:bg-white hover:text-black md:order-4 md:min-h-9 md:w-auto md:self-start"
+            className="col-span-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/50 px-4 text-text-main transition-colors hover:bg-white hover:text-black md:order-4 md:min-h-9 md:w-auto md:self-start t-small t-strong"
           >
             {config.founderButton}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

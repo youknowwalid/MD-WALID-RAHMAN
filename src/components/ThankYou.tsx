@@ -54,19 +54,19 @@ export default function ThankYou() {
           {state.kind === 'loading' && (
             <div role="status" aria-live="polite">
               <Loader2 className="w-10 h-10 text-[color-mix(in_srgb,var(--color-accent)_45%,#000)] mx-auto mb-5 animate-spin" aria-hidden="true" />
-              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">Loading your order…</h1>
+              <h1 className="mb-3 t-section">Loading your order…</h1>
             </div>
           )}
 
           {state.kind === 'checking' && (
             <div role="status" aria-live="polite">
               <Loader2 className="w-10 h-10 text-[color-mix(in_srgb,var(--color-accent)_45%,#000)] mx-auto mb-5 animate-spin" aria-hidden="true" />
-              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">Verifying your payment…</h1>
-              <p className="text-text-muted text-sm mb-2">{state.order.name}</p>
+              <h1 className="mb-3 t-section">Verifying your payment…</h1>
+              <p className="text-text-muted mb-2 t-body">{state.order.name}</p>
               {!state.slow ? (
-                <p className="text-text-muted text-sm">This usually takes less than a minute. Please keep this page open.</p>
+                <p className="text-text-muted t-body">This usually takes less than a minute. Please keep this page open.</p>
               ) : (
-                <p className="text-text-muted text-sm">
+                <p className="text-text-muted t-body">
                   This is taking a little longer than usual. Your order is saved, and we will email you the download link as soon as your payment is confirmed. You can also bookmark this page and come back to it.
                 </p>
               )}
@@ -76,18 +76,18 @@ export default function ThankYou() {
           {state.kind === 'paid' && (
             <div>
               <CheckCircle className="w-12 h-12 text-[color-mix(in_srgb,var(--color-accent)_45%,#000)] mx-auto mb-5" aria-hidden="true" />
-              <h1 className="text-2xl md:text-4xl font-semibold tracking-tight mb-3">Payment confirmed. Thank you!</h1>
-              <p className="text-text-muted text-sm mb-8">
+              <h1 className="mb-3 t-section">Payment confirmed. Thank you!</h1>
+              <p className="text-text-muted mb-8 t-body">
                 {formatBdt(state.order.amount)} received. Your download is ready below.
               </p>
               <a
                 href={state.order.downloadUrl || '#'}
-                className="flex items-center justify-center gap-3 w-full bg-accent hover:opacity-90 text-black font-semibold py-4 px-6 rounded-2xl shadow-lg transition-all"
+                className="flex items-center justify-center gap-3 w-full bg-accent hover:opacity-90 text-black py-4 px-6 rounded-2xl shadow-lg transition-all t-body t-strong"
               >
                 <Download className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Download: {state.order.name}</span>
               </a>
-              <p className="flex items-start justify-center gap-2 text-text-muted text-xs mt-8">
+              <p className="flex items-start justify-center gap-2 text-text-muted mt-8 t-small">
                 <Mail className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   {state.order.emailed
@@ -101,15 +101,15 @@ export default function ThankYou() {
           {state.kind === 'problem' && (
             <div>
               <AlertTriangle className="w-10 h-10 text-[color-mix(in_srgb,var(--color-accent)_45%,#000)] mx-auto mb-5" aria-hidden="true" />
-              <h1 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
+              <h1 className="mb-3 t-section">
                 {state.reason === 'rejected' ? "We couldn't confirm this payment" : "We couldn't find this order"}
               </h1>
-              <p className="text-text-muted text-sm mb-6">
+              <p className="text-text-muted mb-6 t-body">
                 {state.reason === 'rejected'
                   ? `Your transaction did not match a payment we received. If you did pay, ${help} with your transaction ID and we will fix it right away.`
                   : `The link looks incomplete or has expired. Use the link from your email, or ${help} and we will help.`}
               </p>
-              <Link to="/#contact" className="inline-block bg-accent text-black font-semibold py-3 px-6 rounded-2xl">Contact us</Link>
+              <Link to="/#contact" className="inline-block bg-accent text-black py-3 px-6 rounded-2xl t-body t-strong">Contact us</Link>
             </div>
           )}
         </div>

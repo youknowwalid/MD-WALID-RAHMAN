@@ -42,7 +42,7 @@ export default function ServiceDetail() {
       />
       <Navbar />
       <main className="mx-auto max-w-7xl px-6 pb-24 pt-32 md:pb-32 md:pt-40">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-text-muted">
+        <nav aria-label="Breadcrumb" className="mb-8 text-text-muted t-small">
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link to="/" className="inline-flex min-h-11 items-center hover:text-text-main">Home</Link></li>
             <li aria-hidden="true">/</li>
@@ -54,13 +54,13 @@ export default function ServiceDetail() {
 
         <div className={`grid items-center gap-10 ${service.image ? 'lg:grid-cols-2' : ''}`}>
           <div>
-            <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-text-main md:text-6xl">{service.headline || service.name}</h1>
+            <h1 className="text-text-main t-page">{service.headline || service.name}</h1>
             <div className="mt-5 space-y-3">
-              {intro.map((p, i) => <p key={i} className="max-w-xl text-base leading-relaxed text-text-muted">{p}</p>)}
+              {intro.map((p, i) => <p key={i} className="max-w-xl text-text-muted t-lead">{p}</p>)}
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Cta href={ctaHref} className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-sm font-medium text-[#0d1117] transition-transform hover:-translate-y-0.5">{ctaText}</Cta>
-              {showWork && <Link to="/projects" className="inline-flex min-h-11 items-center rounded-full border border-[#0d1117]/30 px-6 text-sm font-medium text-text-main transition-colors hover:bg-white">See related work</Link>}
+              <Cta href={ctaHref} className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[#0d1117] transition-transform hover:-translate-y-0.5 t-body t-strong">{ctaText}</Cta>
+              {showWork && <Link to="/projects" className="inline-flex min-h-11 items-center rounded-full border border-[#0d1117]/30 px-6 text-text-main transition-colors hover:bg-white t-body t-strong">See related work</Link>}
             </div>
           </div>
           {service.image && (
@@ -80,15 +80,15 @@ export default function ServiceDetail() {
         </div>
 
         {extras?.tldr && (
-          <p className="mt-12 max-w-3xl rounded-3xl border border-border-subtle bg-bg-card p-6 text-base leading-relaxed text-text-main">{extras.tldr}</p>
+          <p className="mt-12 max-w-3xl rounded-3xl border border-border-subtle bg-bg-card p-6 text-text-main t-body">{extras.tldr}</p>
         )}
 
         {service.included.length > 0 && (
           <section aria-labelledby="included" className="home-on-dark mt-12 rounded-[28px] bg-[#0d1117] p-6 md:rounded-[36px] md:p-10">
-            <h2 id="included" className="text-2xl font-medium tracking-tight md:text-3xl">What is included</h2>
+            <h2 id="included" className="t-section">What is included</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
               {service.included.map((item) => (
-                <li key={item} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-medium">
+                <li key={item} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 t-small t-strong">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />{item}
                 </li>
               ))}
@@ -98,13 +98,13 @@ export default function ServiceDetail() {
 
         {service.steps.length > 0 && (
           <section aria-labelledby="how" className="mt-14">
-            <h2 id="how" className="text-2xl font-medium tracking-tight text-text-main md:text-3xl">How it works</h2>
+            <h2 id="how" className="text-text-main t-section">How it works</h2>
             <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {service.steps.map((st, i) => (
                 <li key={st.title} className="rounded-3xl border border-border-subtle bg-white p-5">
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">Step {i + 1}</span>
-                  <h3 className="mt-2 text-lg font-medium tracking-tight text-text-main">{st.title}</h3>
-                  <p className="mt-1.5 text-sm leading-snug text-text-muted">{st.text}</p>
+                  <span className="text-text-muted t-label t-caps">Step {i + 1}</span>
+                  <h3 className="mt-2 text-text-main t-lead t-strong">{st.title}</h3>
+                  <p className="mt-1.5 text-text-muted t-small">{st.text}</p>
                 </li>
               ))}
             </ol>
@@ -113,15 +113,15 @@ export default function ServiceDetail() {
 
         {extras && extras.faq.length > 0 && (
           <section aria-labelledby="faq" className="mt-14 max-w-3xl">
-            <h2 id="faq" className="text-2xl font-medium tracking-tight text-text-main md:text-3xl">Questions and answers</h2>
+            <h2 id="faq" className="text-text-main t-section">Questions and answers</h2>
             <div className="mt-5 border-b border-border-subtle">
               {extras.faq.map((f) => (
                 <details key={f.question} className="group border-t border-border-subtle">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium text-text-main [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-text-main [&::-webkit-details-marker]:hidden t-body t-strong">
                     {f.question}
                     <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                   </summary>
-                  <p className="pb-5 text-sm leading-relaxed text-text-muted">{f.answer}</p>
+                  <p className="pb-5 text-text-muted t-body">{f.answer}</p>
                 </details>
               ))}
             </div>
@@ -130,8 +130,8 @@ export default function ServiceDetail() {
 
         {service.ctaTitle && (
           <section className="mt-14 flex flex-col items-start justify-between gap-5 rounded-[28px] bg-accent p-6 text-[#0d1117] md:flex-row md:items-center md:p-8">
-            <h2 className="text-xl font-medium tracking-tight md:text-2xl">{service.ctaTitle}</h2>
-            <Cta href={ctaHref} className="inline-flex min-h-11 items-center rounded-full bg-[#0d1117] px-6 text-sm font-medium text-white">{ctaText}</Cta>
+            <h2 className="t-card">{service.ctaTitle}</h2>
+            <Cta href={ctaHref} className="inline-flex min-h-11 items-center rounded-full bg-[#0d1117] px-6 text-white t-body t-strong">{ctaText}</Cta>
           </section>
         )}
       </main>

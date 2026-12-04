@@ -41,9 +41,10 @@ function earlySettings(): Plugin {
         `window.__settings.then(function(rows){if(!rows||!home)return;for(var i=0;i<rows.length;i++){if(rows[i].key==='hero'){` +
         `var h=rows[i].value&&rows[i].value.heroPortrait;if(typeof h==='string'&&/^https?:\\/\\//i.test(h)&&h.trim()!==done){pre(h.trim(),false)}}}});` +
         `}catch(e){}})();`;
-      const fonts = Object.keys(ctx.bundle || {}).filter((f) => /poppins-latin-(400|600|700)-normal.*\.woff2$/.test(f));
+      // The two Inter Tight weights every page uses (400 for reading, 600 for headings), fetched early on every page.
+      const fonts = Object.keys(ctx.bundle || {}).filter((f) => /inter-tight-(400|600)-.*\.woff2$/.test(f));
       const fontJs = fonts.length
-        ? `if(location.pathname!=='/'){${JSON.stringify(fonts)}.forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='/'+f;document.head.appendChild(l)})}`
+        ? `${JSON.stringify(fonts)}.forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='/'+f;document.head.appendChild(l)})`
         : '';
       return [
         ...(fontJs ? [{ tag: 'script', children: fontJs, injectTo: 'head-prepend' as const }] : []),

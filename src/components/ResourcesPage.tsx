@@ -43,7 +43,7 @@ export default function ResourcesPage() {
           >
             <Link
               to="/#resources"
-              className="text-xs font-semibold uppercase tracking-widest text-text-muted hover:text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] transition-colors flex min-h-11 items-center gap-2 w-fit"
+              className="text-text-muted hover:text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] transition-colors flex min-h-11 items-center gap-2 w-fit t-label t-caps"
             >
               <span aria-hidden="true">←</span><span>Back to home</span>
             </Link>
@@ -54,14 +54,14 @@ export default function ResourcesPage() {
         <div className="border-b border-border-subtle pb-12 mb-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] mb-3">
+              <div className="flex items-center gap-2 text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] mb-3 t-label t-caps">
                 <Sparkles className="w-4 h-4" />
                 <span>Premium Curations</span>
               </div>
-              <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-text-main mb-4 leading-tight">
+              <h1 className="text-text-main mb-4 t-page">
                 Modern Digital <br className="hidden md:inline" />Resources & PDF Guides
               </h1>
-              <p className="text-sm md:text-base text-text-muted max-w-2xl leading-relaxed">
+              <p className="text-text-muted max-w-2xl t-lead">
                 Elevate your productivity and design strategy. Invest in high-performance assets, brand identities guides, and structured PDF blueprints built by {config.founderName}.
               </p>
             </div>
@@ -78,7 +78,7 @@ export default function ResourcesPage() {
                 placeholder="Search products or guides..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 rounded-full bg-bg-card hover:bg-white border border-border-subtle focus:border-accent transition-all outline-none text-base md:text-sm text-text-main placeholder-[#5b6270] font-medium"
+                className="w-full pl-11 pr-4 py-3.5 rounded-full bg-bg-card hover:bg-white border border-border-subtle focus:border-accent transition-all outline-none text-text-main placeholder-[#5b6270] t-body"
               />
             </div>
           </div>
@@ -94,21 +94,21 @@ export default function ResourcesPage() {
           </div>
         ) : products.length === 0 ? (
           <div className="text-center py-24 bg-bg-card rounded-3xl border border-border-subtle p-8">
-            <h2 className="text-lg font-bold text-text-main mb-2">New resources are on their way</h2>
-            <p className="text-sm text-text-muted max-w-md mx-auto">Nothing is published here yet. Please check back soon.</p>
+            <h2 className="text-text-main mb-2 t-lead t-strong">New resources are on their way</h2>
+            <p className="text-text-muted max-w-md mx-auto t-small">Nothing is published here yet. Please check back soon.</p>
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="text-center py-24 bg-bg-card rounded-3xl border border-border-subtle p-8">
             <div className="w-12 h-12 rounded-full border border-border-subtle flex items-center justify-center mx-auto mb-4 text-text-muted">
               <Filter className="w-5 h-5" />
             </div>
-            <h2 className="text-lg font-bold text-text-main mb-2">No products found</h2>
-            <p className="text-sm text-text-muted max-w-md mx-auto">
+            <h2 className="text-text-main mb-2 t-lead t-strong">No products found</h2>
+            <p className="text-text-muted max-w-md mx-auto t-small">
               We couldn't find any digital resources matching "{searchQuery}". Try revising your search details or clear filter terms.
             </p>
             <button
               onClick={() => setSearchQuery('')}
-              className="mt-6 inline-flex min-h-11 items-center text-xs text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] font-bold uppercase tracking-wider underline hover:opacity-85"
+              className="mt-6 inline-flex min-h-11 items-center text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] underline hover:opacity-85 t-label t-caps"
             >
               Clear Search Query
             </button>
@@ -149,14 +149,14 @@ export default function ResourcesPage() {
                     {/* Shadow & Hover Action Indicators */}
                     <div className="absolute inset-0 bg-gradient-to-t from-bg-card via-bg-card/20 to-transparent opacity-60" />
                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="bg-accent text-[#0d1117] font-semibold text-xs px-5 py-2.5 rounded-full flex items-center gap-1.5 shadow-2xl">
+                      <span className="bg-accent text-[#0d1117] px-5 py-2.5 rounded-full flex items-center gap-1.5 shadow-2xl t-label">
                         <Eye className="w-4 h-4" />
                         View Resources
                       </span>
                     </div>
 
                     {/* Price tag in modern style */}
-                    <div className="absolute top-4 right-4 bg-bg-card backdrop-blur border border-border-subtle px-3 py-1 rounded-full text-xs font-bold text-[color-mix(in_srgb,var(--color-accent)_55%,#000)]">
+                    <div className="absolute top-4 right-4 bg-bg-card backdrop-blur border border-border-subtle px-3 py-1 rounded-full text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] t-label">
                       {product.price}
                     </div>
                   </div>
@@ -164,17 +164,17 @@ export default function ResourcesPage() {
                   {/* Info details blocks */}
                   <div className="p-6 md:p-8 flex-grow flex flex-col justify-between">
                     <div>
-                      <h2 className="text-lg md:text-xl font-semibold tracking-tight text-text-main mb-3 group-hover:text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] transition-colors duration-300 leading-tight">
+                      <h2 className="text-text-main mb-3 group-hover:text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] transition-colors duration-300 t-card">
                         {product.title}
                       </h2>
-                      <RichClamp text={product.description} className="text-text-muted text-xs md:text-sm line-clamp-3 leading-relaxed mb-6" />
+                      <RichClamp text={product.description} className="text-text-muted line-clamp-3 mb-6 t-small" />
                     </div>
 
                     <div className="border-t border-border-subtle pt-4 flex items-center justify-between">
-                      <span className="text-xs text-text-muted uppercase font-semibold tracking-wider flex items-center gap-1">
+                      <span className="text-text-muted flex items-center gap-1 t-label t-caps">
                         <ShieldCheck className="w-3.5 h-3.5 text-[color-mix(in_srgb,var(--color-accent)_55%,#000)]" /> Secure Delivery
                       </span>
-                      <span className="text-xs font-bold text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] flex items-center gap-1 group-hover:underline">
+                      <span className="text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] flex items-center gap-1 group-hover:underline t-label">
                         Invest Now →
                       </span>
                     </div>
@@ -187,22 +187,22 @@ export default function ResourcesPage() {
             <div className="mt-24 border-t border-border-subtle pt-16 grid md:grid-cols-3 gap-8 text-text-muted">
               <div className="bg-bg-card p-6 rounded-2xl border border-border-subtle">
                 <HelpCircle className="w-6 h-6 text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] mb-3" />
-                <h3 className="text-sm font-bold text-text-main mb-2">How do I access/receive files?</h3>
-                <p className="text-xs leading-relaxed">
+                <h3 className="text-text-main mb-2 t-body t-strong">How do I access/receive files?</h3>
+                <p className="t-small">
                   Pay with bKash or Nagad (Send Money) and enter your transaction ID. Once your payment is verified, usually within a minute, you get a confirmation page with your PDF download button, and the link is emailed to you too. If you ever lose it, write to us and we will resend it.
                 </p>
               </div>
               <div className="bg-bg-card p-6 rounded-2xl border border-border-subtle">
                 <LayoutGrid className="w-6 h-6 text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] mb-3" />
-                <h3 className="text-sm font-bold text-text-main mb-2">Can these be updated?</h3>
-                <p className="text-xs leading-relaxed">
+                <h3 className="text-text-main mb-2 t-body t-strong">Can these be updated?</h3>
+                <p className="t-small">
                   Absolutely! All active templates, manuals, or kits are continuously refined. Updated versions are sent to the email you used at checkout as they go live.
                 </p>
               </div>
               <div className="bg-bg-card p-6 rounded-2xl border border-border-subtle">
                 <ShieldCheck className="w-6 h-6 text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] mb-3" />
-                <h3 className="text-sm font-bold text-text-main mb-2">Secured Payments?</h3>
-                <p className="text-xs leading-relaxed">
+                <h3 className="text-text-main mb-2 t-body t-strong">Secured Payments?</h3>
+                <p className="t-small">
                   Yes. You pay from your own bKash or Nagad app using their PIN-protected Send Money, so we never see your PIN or card details. The file is only released after your payment is matched.
                 </p>
               </div>

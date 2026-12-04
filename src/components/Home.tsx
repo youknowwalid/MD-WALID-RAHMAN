@@ -82,7 +82,7 @@ const FileVideo = ({ url }: { url: string }) => {
         Your browser does not support the video tag.
       </video>
       {noPicture && (
-        <p role="alert" className="absolute inset-x-4 top-4 z-10 rounded-xl bg-black/80 p-3 text-center text-xs text-white">
+        <p role="alert" className="absolute inset-x-4 top-4 z-10 rounded-xl bg-black/80 p-3 text-center text-white t-small">
           This browser can&apos;t display this video&apos;s picture (unsupported video format).
         </p>
       )}
@@ -550,7 +550,7 @@ export default function Home() {
 
           {(logoHalf.length > 0 || workedWith.length > 2) && (
             <div className="relative z-[3] pb-4 pt-5 md:pb-7 md:pt-8">
-              <p className="text-center text-[13px] text-[#4a5361] md:text-[15px]">{title('teams')}</p>
+              <p className="text-center text-[#4a5361] t-small">{title('teams')}</p>
               <div className="home-marquee mt-2 md:mt-4">
                 {logoHalf.length > 0 ? (
                   <div className="home-marquee-row flex w-max items-center gap-10 md:gap-14" style={{ animationDuration: `${Math.max(24, Math.round(logoHalf.length * 4.3))}s` }}>
@@ -580,7 +580,7 @@ export default function Home() {
                     <span
                       key={`${name}-${i}`}
                       aria-hidden={i >= workedWith.length ? 'true' : undefined}
-                      className="whitespace-nowrap text-[16px] font-semibold tracking-[-0.02em] text-[#1f2733]/80 md:text-[19px]"
+                      className="whitespace-nowrap text-[#1f2733]/80 t-lead t-strong"
                     >
                       {name}
                     </span>
@@ -598,8 +598,8 @@ export default function Home() {
           <div className="mx-auto max-w-7xl">
             <div className={cn('grid items-center gap-8 md:gap-12', aboutVideo && 'lg:grid-cols-2')}>
               <Reveal from="left">
-                <h2 className="text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] md:text-[2.6rem]">{title('about')}</h2>
-                <RichText text={config.aboutText} className="mt-4 max-w-2xl text-[17px] leading-relaxed text-text-muted" />
+                <h2 className="t-section">{title('about')}</h2>
+                <RichText text={config.aboutText} className="mt-4 max-w-2xl text-text-muted t-body" />
               </Reveal>
 
               {aboutVideo && (
@@ -640,7 +640,7 @@ export default function Home() {
             <div className="mb-8 flex flex-wrap items-end justify-between gap-6 md:mb-[70px]">
               <div>
                 <Reveal delay={0.07}>
-                  <h2 className="text-[2.3rem] font-medium leading-[1.04] tracking-[-0.045em] md:text-6xl">{title('projects')}</h2>
+                  <h2 className="t-section">{title('projects')}</h2>
                 </Reveal>
               </div>
             </div>
@@ -671,10 +671,10 @@ export default function Home() {
                         )}
                         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,18,32,0)_42%,rgba(10,18,32,0.86)_100%)]" aria-hidden="true" />
                         <div className="absolute inset-x-5 bottom-5 md:inset-x-8 md:bottom-8">
-                          <span className="inline-block rounded-xl bg-white/20 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+                          <span className="inline-block rounded-xl bg-white/20 px-3 py-1.5 text-white backdrop-blur-sm t-label t-caps">
                             {featuredProject.category}
                           </span>
-                          <h3 className="mt-4 text-[32px] font-medium tracking-[-0.035em] text-white md:text-[50px]">{featuredProject.title}</h3>
+                          <h3 className="mt-4 text-white t-card">{featuredProject.title}</h3>
                         </div>
                         <span
                           className="absolute right-5 top-5 grid h-[46px] w-[46px] place-items-center md:right-8 md:top-8 md:h-[58px] md:w-[58px] rounded-full bg-accent text-[#0d1117] transition-transform duration-500 group-hover:rotate-45 group-hover:scale-105"
@@ -691,13 +691,13 @@ export default function Home() {
                       <Reveal delay={0.12} className="hidden h-full lg:block">
                         <div className="flex h-full flex-col justify-between rounded-[44px] bg-[linear-gradient(150deg,color-mix(in_srgb,var(--color-accent)_28%,white),var(--color-accent))] p-9">
                           <div>
-                            <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0d1117]/60">Premium resource</span>
-                            <h3 className="mt-3 text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0d1117] md:text-[32px]">
+                            <span className="text-[#0d1117]/60 t-label t-caps">Premium resource</span>
+                            <h3 className="mt-3 text-[#0d1117] t-card">
                               {guide.shortTitle || guide.title}
                             </h3>
-                            <RichClamp text={guide.description} className="mt-3 line-clamp-3 text-[16px] leading-relaxed text-[#0d1117]/75" />
+                            <RichClamp text={guide.description} className="mt-3 line-clamp-3 text-[#0d1117]/75 t-body" />
                           </div>
-                          <a href="#resources" className="home-btn home-mag mt-7 self-start bg-[#0d1117] px-6 py-3.5 text-[15px] text-white">
+                          <a href="#resources" className="home-btn home-mag mt-7 self-start bg-[#0d1117] px-6 py-3.5 text-white t-body t-strong">
                             See the guide <span className="home-arrow" aria-hidden="true">↗</span>
                           </a>
                         </div>
@@ -722,8 +722,8 @@ export default function Home() {
                             )}
                             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,18,32,0)_40%,rgba(10,18,32,0.86)_100%)]" aria-hidden="true" />
                             <div className="absolute inset-x-7 bottom-7">
-                              <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/80">{sideProject.category}</span>
-                              <h3 className="mt-2 text-[28px] font-medium tracking-[-0.03em] text-white">{sideProject.title}</h3>
+                              <span className="text-white/80 t-label t-caps">{sideProject.category}</span>
+                              <h3 className="mt-2 text-white t-card">{sideProject.title}</h3>
                             </div>
                           </Link>
                         </article>
@@ -755,10 +755,10 @@ export default function Home() {
                             )}
                             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,18,32,0)_42%,rgba(10,18,32,0.86)_100%)]" aria-hidden="true" />
                             <div className="absolute inset-x-7 bottom-7">
-                              <span className="inline-block rounded-xl bg-white/20 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+                              <span className="inline-block rounded-xl bg-white/20 px-3 py-1.5 text-white backdrop-blur-sm t-label t-caps">
                                 {project.category}
                               </span>
-                              <h3 className="mt-3 text-[28px] font-medium tracking-[-0.03em] text-white md:text-[34px]">{project.title}</h3>
+                              <h3 className="mt-3 text-white t-card">{project.title}</h3>
                             </div>
                             <span
                               className="absolute right-7 top-7 grid h-[54px] w-[54px] place-items-center rounded-full bg-accent text-[#0d1117] transition-transform duration-500 group-hover:rotate-45"
@@ -786,12 +786,12 @@ export default function Home() {
               className={cn('m-0 flex shrink-0 flex-col rounded-[22px] border border-border-subtle bg-white p-5', cls)}
             >
               <div className="h-4 text-[38px] font-bold leading-[0.6] text-accent" aria-hidden="true">&ldquo;</div>
-              <RichClamp as="blockquote" text={t.content} className="m-0 line-clamp-4 text-[15px] leading-relaxed text-[#2d3440] md:line-clamp-3" />
+              <RichClamp as="blockquote" text={t.content} className="m-0 line-clamp-4 text-[#2d3440] md:line-clamp-3 t-body" />
               <figcaption className="mt-4 flex items-center gap-3">
                 <Avatar src={t.avatar} name={t.name} className="h-9 w-9 shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-[14px] font-semibold leading-tight text-text-main">{t.name}</div>
-                  <div className="line-clamp-2 text-[12px] leading-snug tracking-[0.02em] text-text-muted">{t.role}</div>
+                  <div className="text-text-main t-small t-strong">{t.name}</div>
+                  <div className="line-clamp-2 text-text-muted t-label">{t.role}</div>
                 </div>
               </figcaption>
             </figure>
@@ -801,7 +801,7 @@ export default function Home() {
           return (
             <section className="overflow-hidden bg-bg-card py-8 md:py-12" aria-label="Client testimonials">
               <div className="mx-auto mb-5 max-w-7xl px-6">
-                <h2 className="text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] md:text-[2.6rem]">{title('testimonials')}</h2>
+                <h2 className="t-section">{title('testimonials')}</h2>
               </div>
               <div className="md:hidden">
                 <AutoCarousel label="Testimonials" className="gap-3 px-6 pb-1">
@@ -825,7 +825,7 @@ export default function Home() {
             <section id="team" className="px-6 py-10 md:py-14" aria-label="Team">
               <div className="mx-auto max-w-7xl">
                 <Reveal>
-                  <h2 className="mb-6 text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] md:text-[2.6rem]">{title('team')}</h2>
+                  <h2 className="mb-6 t-section">{title('team')}</h2>
                   <div className="rounded-[28px] bg-bg-card px-5 py-8 md:rounded-[44px] md:px-12 md:py-12"><TeamDeck members={team} /></div>
                 </Reveal>
               </div>
@@ -842,7 +842,7 @@ export default function Home() {
         {/* BLOG SECTION */}
         <section id="blog" className="px-6 py-10 md:py-14">
           <div className="mx-auto max-w-7xl">
-            <Reveal><h2 className="mb-6 text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] md:text-[2.6rem]">{title('blog')}</h2></Reveal>
+            <Reveal><h2 className="mb-6 t-section">{title('blog')}</h2></Reveal>
             {blogPosts.length === 0 ? (
               loaded && <EmptyNote>New articles are on their way.</EmptyNote>
             ) : (
@@ -856,17 +856,17 @@ export default function Home() {
                           className="flex h-full flex-col justify-between rounded-[22px] bg-bg-card p-5 transition-[transform,background-color] duration-300 hover:-translate-y-1 hover:bg-[#0d1117]"
                         >
                           <div>
-                            <span className="hidden text-[12px] font-semibold uppercase tracking-[0.14em] text-text-muted transition-colors duration-300 group-hover:text-white/50 md:inline">
+                            <span className="hidden text-text-muted transition-colors duration-300 group-hover:text-white/50 md:inline t-label t-caps">
                               {String(i + 1).padStart(2, '0')}
                             </span>
-                            <h3 className="mt-2 line-clamp-3 text-[18px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-main transition-colors duration-300 group-hover:text-white">
+                            <h3 className="mt-2 line-clamp-3 text-text-main transition-colors duration-300 group-hover:text-white t-lead t-strong">
                               {post.title}
                             </h3>
-                            <p className="mt-2 line-clamp-2 text-[14px] leading-snug text-text-muted transition-colors duration-300 group-hover:text-white/65">
+                            <p className="mt-2 line-clamp-2 text-text-muted transition-colors duration-300 group-hover:text-white/65 t-small">
                               {post.excerpt}
                             </p>
                           </div>
-                          <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-text-main transition-colors duration-300 group-hover:text-white">
+                          <span className="mt-4 inline-flex items-center gap-2 text-text-main transition-colors duration-300 group-hover:text-white t-small t-strong">
                             <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-[#0d1117]" aria-hidden="true">
                               <ArrowUpRight className="h-3.5 w-3.5" />
                             </span>
@@ -881,7 +881,7 @@ export default function Home() {
                   <div className="mt-6 text-center">
                     <Link
                       to="/articles"
-                      className="home-btn inline-flex border border-[#0d1117]/15 px-6 py-3 text-[15px] text-text-main hover:bg-[#0d1117] hover:text-white"
+                      className="home-btn inline-flex border border-[#0d1117]/15 px-6 py-3 text-text-main hover:bg-[#0d1117] hover:text-white t-body t-strong"
                     >
                       See more
                     </Link>
@@ -906,11 +906,11 @@ export default function Home() {
                 <div className="flex flex-col">
                   <div className={faq.length ? 'mb-4 md:mb-5' : ''}>
                     <Reveal delay={0.07}>
-                      <h2 className="max-w-2xl text-[1.6rem] font-medium leading-[1.1] tracking-[-0.04em] md:text-[2.1rem]">{title('contact')}</h2>
+                      <h2 className="max-w-2xl t-section">{title('contact')}</h2>
                     </Reveal>
                     {title('contactLead') && (
                       <Reveal delay={0.13}>
-                        <p className="mt-2.5 max-w-xl text-[14px] leading-snug text-white md:text-[15px]">{title('contactLead')}</p>
+                        <p className="mt-2.5 max-w-xl text-white t-lead">{title('contactLead')}</p>
                       </Reveal>
                     )}
                   </div>
@@ -924,7 +924,7 @@ export default function Home() {
                     aria-label="Contact form"
                     className="flex h-full flex-col gap-2.5 rounded-[20px] bg-white p-4 text-[#0d1117] shadow-[0_40px_60px_-30px_rgba(8,26,48,0.6)] md:p-5"
                   >
-                    <h3 className="text-[17px] font-medium tracking-[-0.02em]">Send me a message</h3>
+                    <h3 className="t-lead t-strong">Send me a message</h3>
                     <div className="grid gap-2.5 md:grid-cols-2">
                       <div className="home-field">
                         <input id="contact-name" name="name" type="text" required maxLength={120} autoComplete="name" placeholder=" " />
@@ -949,13 +949,13 @@ export default function Home() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="home-btn home-mag w-full bg-accent px-7 py-3 text-[15px] text-[#0d1117] disabled:opacity-60"
+                      className="home-btn home-mag w-full bg-accent px-7 py-3 text-[#0d1117] disabled:opacity-60 t-body t-strong"
                     >
                       {isSubmitting
                         ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /><span className="sr-only">Sending…</span></>
                         : <>Send Message <span className="home-arrow" aria-hidden="true">↗</span></>}
                     </button>
-                    <p role="status" aria-live="polite" className={cn('text-center font-medium', formStatus === 'idle' ? 'sr-only' : 'text-[14px]', statusMessages[formStatus]?.cls)}>
+                    <p role="status" aria-live="polite" className={cn('text-center', formStatus === 'idle' ? 'sr-only' : 't-small t-strong', statusMessages[formStatus]?.cls)}>
                       {statusMessages[formStatus]?.text}
                     </p>
                   </form>
