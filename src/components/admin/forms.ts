@@ -106,7 +106,7 @@ export const FORMS: Record<Exclude<Collection, 'contactSubmissions'>, { singular
     fields: [
       { name: 'title', label: 'Title', required: true },
       { name: 'shortTitle', label: 'Short title', half: true },
-      { name: 'price', label: 'Price', half: true, placeholder: '৳2,999' },
+      { name: 'price', label: 'Price', half: true, placeholder: 'BDT 2,999' },
       { name: 'paddleUrl', label: 'Checkout link, or edition (english / bangla)', required: true, placeholder: 'english, bangla, or https://…', hint: 'Type english or bangla to use the bKash / Nagad checkout, or paste a payment link.' },
       { name: 'description', label: 'Description', type: 'textarea', rows: 4, rich: true },
       { name: 'thumbnail', label: 'Thumbnail (square / list view)', type: 'image', maxSide: 900 },

@@ -69,7 +69,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
               <Link
                 key={item}
                 to={to}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-accent/60 bg-accent/10 px-2.5 text-white transition-colors hover:bg-accent/20 md:h-10 md:gap-2 md:px-4 t-small t-strong"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-accent/60 bg-accent/10 px-2.5 text-white transition-colors hover:bg-accent/20 md:h-10 md:gap-2 md:px-4 t-chip"
               >
                 {item}
                 <ArrowUpRight className="h-3.5 w-3.5 text-accent md:h-4 md:w-4" aria-hidden="true" />
@@ -83,7 +83,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
               aria-pressed={on}
               onClick={() => setPicked(on ? null : item)}
               className={cn(
-                'inline-flex h-8 items-center rounded-full border px-2.5 transition-colors md:h-10 md:gap-2 md:px-4 t-small t-strong',
+                'inline-flex h-8 items-center rounded-full border px-2.5 transition-colors md:h-10 md:gap-2 md:px-4 t-chip',
                 on ? 'border-accent bg-accent/15 text-accent' : 'border-white/[0.14] bg-white/[0.06] text-white hover:border-white/30',
               )}
             >

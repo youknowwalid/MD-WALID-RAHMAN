@@ -51,6 +51,11 @@
 .t-section { font-size: var(--type-section); line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-heading); }
 .t-page    { font-size: var(--type-page);    line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-heading); }
 
+/* Compact chips and pills: the label size on phones (so they fit on fewer rows), the small size from 768px,
+   in the regular weight so long labels stay narrow enough to keep the card compact. */
+.t-chip { font-size: var(--type-label); line-height: var(--type-leading-label); font-weight: var(--type-weight-regular); letter-spacing: 0; }
+@media (min-width: 768px) { .t-chip { font-size: var(--type-small); } }
+
 /* Modifiers: emphasis in the strong weight, and open spacing for uppercase labels. */
 .t-strong { font-weight: var(--type-weight-strong); }
 .t-caps { text-transform: uppercase; letter-spacing: var(--type-tracking-label); }

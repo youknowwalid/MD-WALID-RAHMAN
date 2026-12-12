@@ -8,6 +8,7 @@ import { useProducts } from '../lib/products';
 import { Product } from '../types';
 import ProductModal from './ProductModal';
 import { stripFormatting } from '../lib/richtext';
+import { displayPrice } from '../lib/payments';
 
 /** Product text may carry list/markdown marks; the card shows it as plain prose. */
 const plain = (text: string) => stripFormatting(String(text || '')).replace(/[#*_`>]/g, '').replace(/\s*\n\s*/g, ' ').replace(/(^|\s)[-•]\s+/g, '$1').trim();
@@ -73,7 +74,7 @@ export default function ResourcesSection() {
                   {plain(product.description)}
                 </p>
                 <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-                  <span className="text-text-main t-card">{product.price}</span>
+                  <span className="text-text-main t-card">{displayPrice(product.price)}</span>
                   <button
                     type="button"
                     onClick={() => setActiveProduct(product)}

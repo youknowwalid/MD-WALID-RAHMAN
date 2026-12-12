@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Link-preview image (public/og-image.png). Brand: sky blue, lime accent, Satoshi. Rebuild with: node scripts/make-images.mjs -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0.18">
+      <stop offset="0" stop-color="#1250a6"/>
+      <stop offset="0.4" stop-color="#1d60b9"/>
+      <stop offset="0.7" stop-color="#2b71c7"/>
+      <stop offset="1" stop-color="#2c6fc0"/>
+    </linearGradient>
+    <radialGradient id="cloud" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <ellipse cx="930" cy="640" rx="420" ry="120" fill="url(#cloud)"/>
+  <ellipse cx="160" cy="660" rx="360" ry="90" fill="url(#cloud)" opacity="0.6"/>
+  <image href="../public/walid-cutout.webp" xlink:href="../public/walid-cutout.webp" x="700" y="58" width="460" height="575" preserveAspectRatio="xMidYMax meet"/>
+  <g font-family="Satoshi" fill="#ffffff">
+    <text x="72" y="104" font-size="32" letter-spacing="-0.6"><tspan font-weight="300">youknow</tspan><tspan font-weight="700" fill="#c3ed3a">walid</tspan></text>
+    <g font-size="58" font-weight="700" letter-spacing="-1.2">
+      <text x="72" y="236">I build brands and</text>
+      <text x="72" y="304">websites that actually</text>
+      <text x="72" y="372"><tspan fill="#c3ed3a">make you money.</tspan></text>
+    </g>
+    <text x="72" y="440" font-size="24" font-weight="400">Brand, Web, UI/UX and AI systems out of Dhaka.</text>
+    <text x="72" y="474" font-size="24" font-weight="400" opacity="0.9">Walid Rahman Swapnil, founder of youknowwalid</text>
+    <rect x="72" y="526" width="226" height="50" rx="25" fill="#c3ed3a"/>
+    <text x="185" y="558" font-size="22" font-weight="700" fill="#0d1117" text-anchor="middle">walidrahman.com</text>
+  </g>
+</svg>
