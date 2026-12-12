@@ -60,7 +60,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** The whole admin wears the home page's brand: its lime accent, ink surfaces and the Inter Tight typeface (see .admin-v2 in index.css). */
+/** The whole admin wears the home page's brand: its lime accent, ink surfaces and the Satoshi typeface (see .admin-v2 in index.css). */
 export default function AdminDashboard() {
   const { config } = useSiteConfig();
   return (

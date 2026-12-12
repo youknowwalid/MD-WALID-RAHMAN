@@ -6,7 +6,7 @@ import { X, CheckCircle, Shield, ChevronDown, ZoomIn } from 'lucide-react';
 import { Product } from '../types';
 import { safeUrl } from '../lib/text';
 import { Link } from 'react-router-dom';
-import { editionOf } from '../lib/payments';
+import { displayPrice, editionOf } from '../lib/payments';
 import { RichText } from './RichText';
 
 interface ProductModalProps {
@@ -32,9 +32,10 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Tab' && dialogRef.current) {
-        const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+        const all = Array.from(dialogRef.current.querySelectorAll(
           'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])',
-        )).filter((el) => el.getClientRects().length > 0);
+        )) as HTMLElement[];
+        const items = all.filter((el) => el.getClientRects().length > 0);
         if (items.length === 0) return;
         const first = items[0];
         const last = items[items.length - 1];
@@ -265,7 +266,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
 
             <div className="mb-5 hidden w-fit items-baseline gap-2 rounded-xl border border-white/5 bg-neutral-900/40 p-3 md:flex">
               <span className="text-neutral-400 t-label">PRICE:</span>
-              <span className="text-accent tabular-nums t-card">{product.price}</span>
+              <span className="text-accent tabular-nums t-card">{displayPrice(product.price)}</span>
             </div>
 
             <button
@@ -302,7 +303,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
           {/* Always visible: price and Buy Now */}
           <div className="shrink-0 border-t border-white/10 bg-neutral-950 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:border-0 md:px-10 md:pb-10 md:pt-2">
             <div className="flex items-center gap-4">
-              <span className="text-accent tabular-nums md:hidden t-card">{product.price}</span>
+              <span className="text-accent tabular-nums md:hidden t-card">{displayPrice(product.price)}</span>
               {edition ? (
                 <Link id={`buy-now-btn-${product.id}`} to={`/checkout/${edition}`} className={buyCls}>
                   Buy Now

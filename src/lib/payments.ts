@@ -30,7 +30,10 @@ export async function fetchCheckoutConfig(): Promise<CheckoutConfig | null> {
   }
 }
 
-export const formatBdt = (amount: number) => `৳${amount.toLocaleString('en-US')}`;
+// Prices read "BDT 2,999": the site's typeface (Satoshi) has no Taka sign, so the sign would fall back to another font.
+export const formatBdt = (amount: number) => `BDT ${amount.toLocaleString('en-US')}`;
+/** A price typed in the admin (for example "৳2,999" or "Tk 2,999") shown the same way: "BDT 2,999". */
+export const displayPrice = (price: string) => price.replace(/(?:৳|\bTk\.?)\s*/gi, 'BDT ').replace(/\s+/g, ' ').trim();
 
 export interface OrderState {
   id: string;

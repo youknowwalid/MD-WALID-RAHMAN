@@ -1,4 +1,5 @@
-// Regenerates /public/og-image.png and the PNG icons from scripts/og.html and public/favicon.svg.
+// Regenerates /public/og-image.png and the PNG icons from scripts/og.svg and public/favicon.svg.
+// og.svg is set in Satoshi, so Satoshi must be installed on the machine that runs this (the same files as src/fonts).
 // Run with: node scripts/make-images.mjs   (needs the Playwright browser that ships with the dev dependencies)
 import { chromium } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -6,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-await page.goto(pathToFileURL('scripts/og.html').href);
+await page.goto(pathToFileURL('scripts/og.svg').href);
 await page.screenshot({ path: 'public/og-image.png' });
 
 const svg = readFileSync('public/favicon.svg', 'utf8');

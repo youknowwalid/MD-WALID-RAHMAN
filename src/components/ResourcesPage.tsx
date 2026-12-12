@@ -12,6 +12,7 @@ import ProductModal from './ProductModal';
 import Photo from './Photo';
 import { RichClamp } from './RichText';
 import { stripFormatting } from '../lib/richtext';
+import { displayPrice } from '../lib/payments';
 
 export default function ResourcesPage() {
   const { config, seoConfig } = useSiteConfig();
@@ -157,7 +158,7 @@ export default function ResourcesPage() {
 
                     {/* Price tag in modern style */}
                     <div className="absolute top-4 right-4 bg-bg-card backdrop-blur border border-border-subtle px-3 py-1 rounded-full text-[color-mix(in_srgb,var(--color-accent)_55%,#000)] t-label">
-                      {product.price}
+                      {displayPrice(product.price)}
                     </div>
                   </div>
 

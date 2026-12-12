@@ -199,13 +199,13 @@ test.describe('public site (connected)', () => {
 
   test('contact form: shows a friendly message when rate limited', async ({ page }) => {
     await page.goto(CONNECTED + '/#contact');
-    await page.waitForTimeout(3200);
     for (let i = 0; i < 6; i++) {
       await page.getByLabel('Name', { exact: true }).fill('Spammer');
       await page.getByLabel('Email', { exact: true }).fill('s@example.com');
       await page.getByLabel('Message').fill('msg ' + i);
+      await page.waitForTimeout(3200); // the anti-spam timer starts when the visitor starts typing
       await page.getByRole('button', { name: 'Send Message' }).click();
-      await page.waitForTimeout(3100);
+      await page.waitForTimeout(400);
     }
     await expect(page.getByRole('status').filter({ hasText: 'several messages' })).toBeVisible();
   });
@@ -660,10 +660,10 @@ test.describe('admin panel', () => {
     await expect(page.locator('#team').getByText('Nadia Karim')).toBeVisible();
   });
 
-  test('admin wears the brand: Inter Tight, lime accent and dark text on the lime buttons', async ({ page }) => {
+  test('admin wears the brand: Satoshi, lime accent and dark text on the lime buttons', async ({ page }) => {
     await login(page);
     const style = (sel: string, prop: string) => page.locator(sel).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
-    expect(await style('.admin-v2', 'font-family')).toContain('Inter Tight');
+    expect(await style('.admin-v2', 'font-family')).toContain('Satoshi');
     expect(await style('.admin-v2', 'background-color')).toBe('rgb(13, 17, 23)');
     expect(await style('nav[aria-label="Admin sections"] [aria-current="page"]', 'background-color')).toBe('rgb(195, 237, 58)');
     const addNew = page.getByRole('button', { name: 'Add new' });
@@ -993,7 +993,7 @@ test.describe('checkout with bKash / Nagad', () => {
     await expect(page.getByRole('heading', { name: 'Checkout' })).toBeVisible();
     await expect(page.getByTestId('wallet-bkash')).toHaveText(FIXTURE_PAYMENTS.wallets[0].number);
     await expect(page.getByTestId('wallet-nagad')).toHaveText(FIXTURE_PAYMENTS.wallets[1].number);
-    await expect(page.getByText('৳500').first()).toBeVisible();
+    await expect(page.getByText('BDT 500').first()).toBeVisible();
 
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).disableRules(['color-contrast']).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
