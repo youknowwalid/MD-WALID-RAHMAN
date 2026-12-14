@@ -1,40 +1,41 @@
 @import "tailwindcss";
 @import "./typography.css";
 
-/* The site's one typeface: Satoshi (ITF Free Font License, see src/fonts/LICENSE-Satoshi-FFL.txt).
+/* The site's two typefaces, both under the SIL Open Font License 1.1 (see src/fonts/LICENSE-fonts.txt):
+   Inter Tight for all text, Oswald for headings (page, section and card titles, the hero greeting and figures).
    Self-hosted from this site, so no third-party server is involved and the Content-Security-Policy in
-   vercel.json keeps font-src 'self'. One variable file covers every weight (300 to 900). The files are the
-   official Fontshare files, unmodified, as the licence requires; this repository must stay private, because
-   the licence forbids sharing the font files in a public repository. */
+   vercel.json keeps font-src 'self'. Two weights each: 400 for reading, 600 for headings and emphasis. */
+@font-face { font-family: "Inter Tight"; src: url("./fonts/InterTight-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("./fonts/InterTight-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("./fonts/InterTight-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("./fonts/InterTight-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("./fonts/Oswald-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("./fonts/Oswald-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+/* Shown only for the moment before each font arrives, sized to its metrics so nothing jumps when it swaps in. */
 @font-face {
-  font-family: "Satoshi";
-  src: url("./fonts/Satoshi-Variable.woff2") format("woff2");
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("./fonts/Satoshi-VariableItalic.woff2") format("woff2");
-  font-weight: 300 900;
-  font-style: italic;
-  font-display: swap;
-}
-/* Shown only for the moment before Satoshi arrives, sized to Satoshi's metrics so nothing jumps when it swaps in. */
-@font-face {
-  font-family: "Satoshi Fallback";
+  font-family: "Inter Tight Fallback";
   src: local("Arial");
-  size-adjust: 109.1%;
-  ascent-override: 92.58%;
-  descent-override: 22%;
-  line-gap-override: 9.17%;
+  size-adjust: 96.6%;
+  ascent-override: 100.3%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Oswald Fallback";
+  src: local("Arial");
+  size-adjust: 88.1%;
+  ascent-override: 135.4%;
+  descent-override: 32.8%;
+  line-gap-override: 0%;
 }
 
 @theme {
-  --font-sans: "Satoshi", "Satoshi Fallback", sans-serif;
-  --font-tight: "Satoshi", "Satoshi Fallback", sans-serif;
-  /* No second typeface anywhere: code-style text in the admin also uses Satoshi. */
-  --font-mono: "Satoshi", "Satoshi Fallback", sans-serif;
+  --font-sans: "Inter Tight", "Inter Tight Fallback", sans-serif;
+  --font-tight: "Inter Tight", "Inter Tight Fallback", sans-serif;
+  /* Headings. */
+  --font-display: "Oswald", "Oswald Fallback", sans-serif;
+  /* No third typeface: code-style text in the admin also uses Inter Tight. */
+  --font-mono: "Inter Tight", "Inter Tight Fallback", sans-serif;
   --color-accent: #f45901;
   --color-bg-dark: #0a0a0a;
   --color-bg-card: #111111;
@@ -592,7 +593,7 @@ main > section:nth-of-type(3n)::after { --glow: #f45901; right: -10%; left: auto
 /* ============================================================================
    ADMIN PANEL
    Wears the same brand as the home page: lime accent (the Home accent chosen in
-   Branding Colors), ink surfaces and the Satoshi typeface. Unlayered on purpose,
+   Branding Colors), ink surfaces and the same typefaces as the site. Unlayered on purpose,
    so these rules beat the Tailwind utilities used all over the admin screens.
    ========================================================================== */
 .admin-v2 {

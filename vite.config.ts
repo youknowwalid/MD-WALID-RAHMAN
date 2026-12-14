@@ -41,8 +41,8 @@ function earlySettings(): Plugin {
         `window.__settings.then(function(rows){if(!rows||!home)return;for(var i=0;i<rows.length;i++){if(rows[i].key==='hero'){` +
         `var h=rows[i].value&&rows[i].value.heroPortrait;if(typeof h==='string'&&/^https?:\\/\\//i.test(h)&&h.trim()!==done){pre(h.trim(),false)}}}});` +
         `}catch(e){}})();`;
-      // Satoshi (one variable file for every weight) is fetched early on every page.
-      const fonts = Object.keys(ctx.bundle || {}).filter((f) => /Satoshi-Variable-[^/]*\.woff2$/.test(f));
+      // The body font (Inter Tight regular) and the heading font (Oswald semibold) are fetched early on every page.
+      const fonts = Object.keys(ctx.bundle || {}).filter((f) => /(InterTight-Regular|Oswald-SemiBold)-[^/]*\.woff2$/.test(f));
       const fontJs = fonts.length
         ? `${JSON.stringify(fonts)}.forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='/'+f;document.head.appendChild(l)})`
         : '';

@@ -660,10 +660,10 @@ test.describe('admin panel', () => {
     await expect(page.locator('#team').getByText('Nadia Karim')).toBeVisible();
   });
 
-  test('admin wears the brand: Satoshi, lime accent and dark text on the lime buttons', async ({ page }) => {
+  test('admin wears the brand: Inter Tight, lime accent and dark text on the lime buttons', async ({ page }) => {
     await login(page);
     const style = (sel: string, prop: string) => page.locator(sel).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
-    expect(await style('.admin-v2', 'font-family')).toContain('Satoshi');
+    expect(await style('.admin-v2', 'font-family')).toContain('Inter Tight');
     expect(await style('.admin-v2', 'background-color')).toBe('rgb(13, 17, 23)');
     expect(await style('nav[aria-label="Admin sections"] [aria-current="page"]', 'background-color')).toBe('rgb(195, 237, 58)');
     const addNew = page.getByRole('button', { name: 'Add new' });

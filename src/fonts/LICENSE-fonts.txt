@@ -1,0 +1,10 @@
+Fonts in this folder
+
+Inter Tight (InterTight-*.woff2)
+Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
+
+Oswald (Oswald-*.woff2)
+Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+The files here are Latin subsets converted to WOFF2 from the official releases, for use on this website.
