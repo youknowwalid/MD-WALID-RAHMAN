@@ -47,7 +47,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
               tabIndex={i === active ? 0 : -1}
               onClick={() => choose(i)}
               className={cn(
-                'flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-1 transition-colors md:h-11 md:gap-2 t-small t-strong',
+                'flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-1 transition-colors md:h-11 md:gap-2 t-small t-strong',
                 i === active ? 'bg-accent text-[#0d1117]' : 'text-white/80 hover:text-white',
               )}
             >
@@ -59,7 +59,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
         })}
       </div>
 
-      <div id="cap-panel" role="tabpanel" aria-labelledby={`cap-tab-${active}`} className="relative mt-3 flex min-h-[108px] flex-wrap content-start gap-1.5 md:mt-3.5 md:min-h-0 md:gap-2">
+      <div id="cap-panel" role="tabpanel" aria-labelledby={`cap-tab-${active}`} className="relative mt-3 flex min-h-[108px] flex-wrap content-start gap-x-1.5 gap-y-3 md:mt-3.5 md:min-h-0 md:gap-2">
         {group.items.map((item) => {
           const on = picked === item;
           const to = links[chipKey(item)];
@@ -69,7 +69,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
               <Link
                 key={item}
                 to={to}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-accent/60 bg-accent/10 px-2.5 text-white transition-colors hover:bg-accent/20 md:h-10 md:gap-2 md:px-4 t-chip"
+                className="relative inline-flex h-8 items-center gap-1.5 rounded-full before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[''] md:before:hidden border border-accent/60 bg-accent/10 px-2.5 text-white transition-colors hover:bg-accent/20 md:h-10 md:gap-2 md:px-4 t-chip"
               >
                 {item}
                 <ArrowUpRight className="h-3.5 w-3.5 text-accent md:h-4 md:w-4" aria-hidden="true" />
@@ -83,7 +83,7 @@ export default function Capabilities({ heading, eyebrow, groups, links = {} }: {
               aria-pressed={on}
               onClick={() => setPicked(on ? null : item)}
               className={cn(
-                'inline-flex h-8 items-center rounded-full border px-2.5 transition-colors md:h-10 md:gap-2 md:px-4 t-chip',
+                'relative inline-flex h-8 items-center rounded-full border before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[\'\'] md:before:hidden px-2.5 transition-colors md:h-10 md:gap-2 md:px-4 t-chip',
                 on ? 'border-accent bg-accent/15 text-accent' : 'border-white/[0.14] bg-white/[0.06] text-white hover:border-white/30',
               )}
             >

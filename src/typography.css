@@ -52,6 +52,9 @@
 .t-lead    { font-size: var(--type-lead);    line-height: var(--type-leading-text);    font-weight: var(--type-weight-regular); letter-spacing: 0; }
 .t-card    { font-size: var(--type-card);    line-height: var(--type-leading-card);    font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-display); font-family: var(--font-display); }
 .t-section { font-size: var(--type-section); line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-display); font-family: var(--font-display); }
+/* Article body: the body size on phones (comfortable line length), the lead size from 768px. */
+.t-article { font-size: var(--type-body); line-height: var(--type-leading-text); font-weight: var(--type-weight-regular); letter-spacing: 0; }
+@media (min-width: 768px) { .t-article { font-size: var(--type-lead); } }
 .t-page    { font-size: var(--type-page);    line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-display); font-family: var(--font-display); }
 
 /* Compact chips and pills: the label size on phones (so they fit on fewer rows), the small size from 768px,

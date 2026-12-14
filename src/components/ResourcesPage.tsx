@@ -68,19 +68,21 @@ export default function ResourcesPage() {
             </div>
             
             {/* Search inputs */}
-            <div className="relative w-full lg:max-w-sm">
+            <div className="w-full lg:max-w-sm">
+              <label htmlFor="resources-search-input" className="mb-2 block text-text-main t-small t-strong">Search</label>
+              <div className="relative">
               <span className="absolute inset-y-0 left-4 flex items-center text-text-muted">
                 <Search className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
                 id="resources-search-input"
                 type="search"
-                aria-label="Search products"
                 placeholder="Search products or guides..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 rounded-full bg-bg-card hover:bg-white border border-border-subtle focus:border-accent transition-all outline-none text-text-main placeholder-[#5b6270] t-body"
+                className="w-full pl-11 pr-4 py-3.5 rounded-full bg-bg-card hover:bg-white border border-[#868d97] focus:border-[#0d1117] transition-all outline-none text-text-main placeholder-[#5b6270] t-body"
               />
+              </div>
             </div>
           </div>
         </div>

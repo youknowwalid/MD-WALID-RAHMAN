@@ -133,7 +133,7 @@ export default function BlogDetail() {
           {/* Content */}
           <div className="grid lg:grid-cols-4 gap-12">
             <div className="lg:col-span-3">
-              <article className="max-w-none text-text-main space-y-6 t-lead">
+              <article className="max-w-none text-text-main space-y-6 t-article">
                 {blocks.length === 0 && <p>Content coming soon...</p>}
                 {blocks.map((b, i) =>
                   b.type === 'h' ? (

@@ -138,7 +138,7 @@ export default function FounderCard({ className = '' }: { className?: string }) 
             type="button"
             aria-haspopup="dialog"
             onClick={() => setOpen(true)}
-            className="col-span-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/50 px-4 text-text-main transition-colors hover:bg-white hover:text-black md:order-4 md:min-h-9 md:w-auto md:self-start t-small t-strong"
+            className="col-span-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/50 px-4 text-text-main transition-colors hover:bg-white hover:text-black md:order-4 md:-my-1 md:w-auto md:self-start t-small t-strong"
           >
             {config.founderButton}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
