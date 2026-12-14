@@ -139,7 +139,7 @@ export default function Navbar() {
                   'relative py-1 transition-all t-small t-strong',
                   styled
                     ? cn(
-                        'home-navlink rounded-full px-3.5 py-2',
+                        'home-navlink rounded-full px-3.5 py-3 -my-1',
                         onSky ? 'text-white hover:bg-white/15' : 'text-[#0d1117] hover:bg-[#0d1117]/5',
                         isActive && 'is-on',
                       )

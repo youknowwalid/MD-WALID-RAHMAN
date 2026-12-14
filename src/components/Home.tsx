@@ -121,10 +121,6 @@ const statLabel = (stat: { unit?: string; label: string }) => {
   return `${/^yrs?\.?$/i.test(unit) ? 'Years' : unit} ${stat.label}`;
 };
 
-const EmptyNote = ({ children }: { children: React.ReactNode }) => (
-  <div className="rounded-[32px] border border-dashed border-border-subtle px-6 py-16 text-center text-text-muted">{children}</div>
-);
-
 /** Counts a figure up the first time it is seen. The written value stays in the page for
     screen readers, so nobody has to listen to it climb. */
 const CountText = ({ raw, duration = 1500 }: { raw: string; duration?: number }) => {
@@ -612,17 +608,8 @@ export default function Home() {
         </section>
 
         {/* RESUME SECTION */}
-        {resume.length > 0 ? (
-          <CareerTimeline items={resume} title={title('resume')} />
-        ) : (
-          loaded && (
-            <section id="resume" className="px-6 py-10 md:py-14" aria-label={title('resume')}>
-              <div className="mx-auto max-w-7xl">
-                <EmptyNote>Experience will be listed here soon.</EmptyNote>
-              </div>
-            </section>
-          )
-        )}
+        {/* An empty timeline is left out rather than shown as a dead end. */}
+        {resume.length > 0 && <CareerTimeline items={resume} title={title('resume')} />}
 
         {/* WHAT I CAN DO: categories as tabs, services as chips */}
         {capabilityGroups.length > 0 && (
@@ -648,7 +635,7 @@ export default function Home() {
             {config.projectsHidden ? (
               <Reveal><ProjectsLocked /></Reveal>
             ) : projects.length === 0 ? (
-              loaded && <EmptyNote>Selected projects will be shown here soon.</EmptyNote>
+              loaded && <Reveal><ProjectsLocked /></Reveal>
             ) : (
               <>
                 <div className="grid gap-5 md:gap-7 lg:grid-cols-[1.25fr_0.75fr]">
@@ -840,11 +827,12 @@ export default function Home() {
 
         {stage >= 3 && (<>
         {/* BLOG SECTION */}
+        {(blogPosts.length > 0 || !loaded) && (
         <section id="blog" className="px-6 py-10 md:py-14">
           <div className="mx-auto max-w-7xl">
             <Reveal><h2 className="mb-6 t-section">{title('blog')}</h2></Reveal>
             {blogPosts.length === 0 ? (
-              loaded && <EmptyNote>New articles are on their way.</EmptyNote>
+              null
             ) : (
               <>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -891,6 +879,7 @@ export default function Home() {
             )}
           </div>
         </section>
+        )}
 
         {/* RESOURCES SECTION */}
         <ResourcesSection />
