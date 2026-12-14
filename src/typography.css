@@ -11,7 +11,8 @@
    card      20      24       titles of large cards and panels
    section   32      40       section titles
    page      40      48       page titles (h1)
-   The home hero greeting keeps its own screen-width scaling (src/hero.css). */
+   The home hero greeting keeps its own screen-width scaling (src/hero.css).
+   Typefaces: card, section and page titles are set in Oswald (--font-display); everything else in Inter Tight. */
 
 :root {
   --type-label: 12px;
@@ -31,6 +32,8 @@
   --type-leading-text: 1.5;
 
   --type-tracking-heading: -0.02em;
+  /* Oswald is already condensed, so its headings keep normal spacing. */
+  --type-tracking-display: 0;
   --type-tracking-label: 0.05em;
 }
 
@@ -47,9 +50,9 @@
 .t-small   { font-size: var(--type-small);   line-height: var(--type-leading-text);    font-weight: var(--type-weight-regular); letter-spacing: 0; }
 .t-body    { font-size: var(--type-body);    line-height: var(--type-leading-text);    font-weight: var(--type-weight-regular); letter-spacing: 0; }
 .t-lead    { font-size: var(--type-lead);    line-height: var(--type-leading-text);    font-weight: var(--type-weight-regular); letter-spacing: 0; }
-.t-card    { font-size: var(--type-card);    line-height: var(--type-leading-card);    font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-heading); }
-.t-section { font-size: var(--type-section); line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-heading); }
-.t-page    { font-size: var(--type-page);    line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-heading); }
+.t-card    { font-size: var(--type-card);    line-height: var(--type-leading-card);    font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-display); font-family: var(--font-display); }
+.t-section { font-size: var(--type-section); line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-display); font-family: var(--font-display); }
+.t-page    { font-size: var(--type-page);    line-height: var(--type-leading-heading); font-weight: var(--type-weight-strong);  letter-spacing: var(--type-tracking-display); font-family: var(--font-display); }
 
 /* Compact chips and pills: the label size on phones (so they fit on fewer rows), the small size from 768px,
    in the regular weight so long labels stay narrow enough to keep the card compact. */

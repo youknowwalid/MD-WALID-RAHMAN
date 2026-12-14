@@ -2,10 +2,10 @@
 
 Single-page portfolio and small store. The design is open to change; nothing here freezes it.
 
-- **Home page** (`src/components/Home.tsx`): light, sky-and-lime, set in Satoshi. Its look lives
+- **Home page** (`src/components/Home.tsx`): light, sky-and-lime, set in Inter Tight with Oswald headings. Its look lives
   behind the `.home-v2` class in `src/index.css`, which re-declares the site's colour variables for that
   page only, so the shared header and footer follow it without a change of their own.
-- **Every other page** (project, blog, resources, checkout, policies, admin): light like the home page and set in Satoshi, with the
+- **Every other page** (project, blog, resources, checkout, policies, admin): light like the home page and set in Inter Tight with Oswald headings, with the
   brand accent the admin chooses.
 
 ## Principles
@@ -36,11 +36,10 @@ Single-page portfolio and small store. The design is open to change; nothing her
 5. `src/lib/admin.ts` — the only file that uses `@supabase/supabase-js` (sign-in, saving, uploads); loaded only on `/admin`.
 
 ## Performance rules
-- One typeface everywhere (public site and admin, including `font-mono`): Satoshi, self-hosted in `src/fonts` as the
-  official Fontshare variable files (upright and italic, weights 300 to 900), unmodified, with a metric-matched
-  fallback; the upright file is preloaded. Its licence forbids the font files in a public repository, so this
-  repository must stay private. Satoshi has no Taka sign, so that one glyph comes from the
-  system font. Text sizes come only from the type scale in
+- Two typefaces, both SIL Open Font License: Inter Tight for all text (public site and admin, including `font-mono`) and
+  Oswald for headings (`t-card`, `t-section`, `t-page`, the hero greeting and figures, via `--font-display`). Self-hosted in
+  `src/fonts` as Latin-subset woff2 files in two weights each (400, 600; Inter Tight also italic), with metric-matched
+  fallbacks; Inter Tight regular and Oswald semibold are preloaded. Neither has a Taka sign, so prices read "BDT". Text sizes come only from the type scale in
   `src/typography.css` (roles `t-label`, `t-small`, `t-body`, `t-lead`, `t-card`, `t-section`, `t-page`, plus
   `t-strong` and `t-caps`); do not add one-off font sizes. No third-party font requests: `vercel.json` allows styles and fonts
   only from this site, so a Google Fonts link would be refused by the browser.

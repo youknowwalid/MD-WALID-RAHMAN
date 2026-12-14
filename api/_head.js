@@ -166,7 +166,7 @@ export function buildStaticMain({ seo, global, meta, description, faq = /** @typ
 /** What a visitor with JavaScript switched off sees. */
 export function buildNoscriptMain({ seo, global, description, heading = '' }) {
   const email = clean(global?.contactEmail);
-  return `<main style="font-family:Satoshi,sans-serif;max-width:640px;margin:0 auto;padding:96px 24px;line-height:1.6">
+  return `<main style="font-family:'Inter Tight',sans-serif;max-width:640px;margin:0 auto;padding:96px 24px;line-height:1.6">
         <h1>${esc(heading || seo.siteName)}</h1>
         ${description ? `<p>${esc(description)}</p>` : ''}
         <p>This website needs JavaScript to display its full content.${email ? ` You can reach us at <a href="mailto:${esc(email)}">${esc(email)}</a>.` : ''}</p>

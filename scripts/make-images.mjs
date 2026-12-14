@@ -1,5 +1,5 @@
 // Regenerates /public/og-image.png and the PNG icons from scripts/og.svg and public/favicon.svg.
-// og.svg is set in Satoshi, so Satoshi must be installed on the machine that runs this (the same files as src/fonts).
+// og.svg loads its fonts (Inter Tight and Oswald) straight from src/fonts, so nothing needs installing.
 // Run with: node scripts/make-images.mjs   (needs the Playwright browser that ships with the dev dependencies)
 import { chromium } from '@playwright/test';
 import { readFileSync } from 'node:fs';
